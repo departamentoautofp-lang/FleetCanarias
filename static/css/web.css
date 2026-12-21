@@ -1,0 +1,65 @@
+/* Pantalla de carga y elementos propios de la versión web (sin servidor). */
+#carga { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: #0b2a4a;
+  background: linear-gradient(135deg, #0b2a4a, #0b5cad); color: #fff; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; padding: 1rem; }
+#carga[hidden] { display: none; }
+#carga .caja { width: min(34rem, 100%); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 14px; padding: 1.6rem 1.8rem; backdrop-filter: blur(4px); }
+#carga h1 { margin: 0 0 0.2rem; font-size: 1.5rem; }
+#carga .sub { margin: 0 0 1.2rem; opacity: 0.85; }
+#carga .pista { height: 14px; background: rgba(255, 255, 255, 0.2); border-radius: 7px; overflow: hidden; }
+#carga .barra-carga { height: 100%; width: 0; background: #ffd24a; border-radius: 7px; transition: width 0.25s ease; }
+#carga .fila { display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.9rem; gap: 1rem; }
+#carga .aviso { margin-top: 1.1rem; font-size: 0.92rem; line-height: 1.4; opacity: 0.95; }
+#carga a { color: #ffd24a; }
+#carga-error { margin-top: 1rem; background: #7a1c1c; border-radius: 8px; padding: 0.7rem 0.9rem; }
+#carga-error p { margin: 0 0 0.5rem; }
+#carga-error button { cursor: pointer; }
+.web-guardado { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.web-guardado .punto { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #2e9e5b; display: inline-block; }
+.web-guardado[data-estado='off'] .punto { background: #d98a00; }
+@media (max-width: 900px) { .web-guardado { font-size: 0.78rem; } }
+
+/* ---------------------------------------------------------------- nube: inicio de sesión */
+#login-nube { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 1rem; overflow: auto;
+  background: #0b2a4a; background: linear-gradient(135deg, #0b2a4a, #0b5cad 70%, #1b7fd0); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+#login-nube .login-caja { width: min(26rem, 100%); background: #fff; color: #14202e; border-radius: 16px; padding: 1.8rem 1.8rem 1.4rem; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; }
+#login-nube .login-marca { width: 3.2rem; height: 3.2rem; border-radius: 12px; background: #0b5cad; color: #ffd24a; font-weight: 800; font-size: 1.35rem; display: flex; align-items: center; justify-content: center; margin-bottom: 0.7rem; }
+#login-nube h1 { margin: 0; font-size: 1.6rem; }
+#login-nube .login-sub { margin: 0.3rem 0 1.1rem; color: #4a5b6e; font-size: 0.95rem; line-height: 1.4; }
+#login-nube .login-aviso { background: #fff3cd; border: 1px solid #e2b93b; border-radius: 8px; padding: 0.5rem 0.7rem; font-size: 0.9rem; margin: 0 0 0.9rem; }
+#login-nube label { font-weight: 600; font-size: 0.9rem; margin: 0.5rem 0 0.25rem; }
+#login-nube input { font: inherit; font-size: 1.05rem; padding: 0.6rem 0.75rem; border: 1.5px solid #9db0c4; border-radius: 8px; width: 100%; box-sizing: border-box; background: #fff; color: #14202e; }
+#login-nube input:focus { outline: 3px solid #ffd24a; border-color: #0b5cad; }
+#login-nube input[readonly] { background: #eef2f6; }
+#login-nube .login-pw { display: flex; gap: 0.4rem; }
+#login-nube .login-pw button { flex: none; font: inherit; font-size: 0.85rem; padding: 0 0.7rem; border: 1.5px solid #9db0c4; border-radius: 8px; background: #eef2f6; color: #14202e; cursor: pointer; }
+#login-nube .login-error { margin: 0.7rem 0 0; background: #fde8e8; color: #8a1c1c; border: 1px solid #e3a1a1; border-radius: 8px; padding: 0.5rem 0.7rem; font-size: 0.92rem; }
+#login-nube .login-btn { margin-top: 1.1rem; font: inherit; font-weight: 700; font-size: 1.05rem; padding: 0.75rem; border: 0; border-radius: 10px; background: #0b5cad; color: #fff; cursor: pointer; }
+#login-nube .login-btn:hover:not(:disabled) { background: #0a4d90; }
+#login-nube .login-btn:disabled { opacity: 0.7; cursor: wait; }
+#login-nube .login-enlace { margin-top: 0.9rem; text-align: center; color: #0b5cad; font-size: 0.92rem; }
+#login-nube .login-prep { margin: 0.9rem 0 0; text-align: center; color: #6a7a8c; font-size: 0.78rem; min-height: 1em; }
+
+/* ---------------------------------------------------------------- nube: cabecera, conflicto y panel */
+.nube-barra { display: inline-flex; align-items: center; gap: 0.45rem; flex-wrap: nowrap; }
+.nube-barra.nube-flotante, .nube-entrar.nube-flotante { position: fixed; left: 0.6rem; bottom: 0.6rem; z-index: 900; background: rgba(255, 255, 255, 0.95); color: #14202e; padding: 0.3rem 0.5rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+.nube-estado { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.nube-estado .punto { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #2e9e5b; display: inline-block; }
+.nube-estado[data-estado='guardando'] .punto { background: #1b7fd0; animation: nube-pulso 1s infinite alternate; }
+.nube-estado[data-estado='sin_conexion'] .punto, .nube-estado[data-estado='sesion'] .punto { background: #d98a00; }
+.nube-estado[data-estado='conflicto'] .punto, .nube-estado[data-estado='error'] .punto { background: #c0392b; }
+@keyframes nube-pulso { from { opacity: 0.3; } to { opacity: 1; } }
+.nube-usuario { font-size: 0.85rem; font-weight: 600; max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.modo-nube #web-guardado { display: none; }
+@media (max-width: 1100px) { .nube-usuario { display: none; } }
+#nube-conflicto { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9500; display: flex; justify-content: center; padding: 0.8rem; pointer-events: none; }
+#nube-conflicto .caja { pointer-events: auto; width: min(44rem, 100%); background: #fff8e1; color: #3b2f00; border: 2px solid #d9a400; border-radius: 12px; padding: 0.8rem 1rem; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); }
+#nube-conflicto p { margin: 0.3rem 0 0.6rem; }
+#nube-conflicto .acciones { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+#panel-profesora { position: fixed; inset: 0; z-index: 9600; background: rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+#panel-profesora .caja { background: var(--fondo-panel, #fff); color: var(--texto, #14202e); width: min(70rem, 100%); max-height: 90vh; overflow: auto; border-radius: 12px; padding: 1rem 1.2rem; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4); }
+#panel-profesora .cab { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+#panel-profesora h2 { margin: 0; font-size: 1.15rem; }
+#panel-profesora table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+#panel-profesora th, #panel-profesora td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid rgba(128, 128, 128, 0.3); white-space: nowrap; }
+#panel-profesora .btn-reiniciar.peligro { background: #c0392b; color: #fff; }
+#panel-profesora .muted { opacity: 0.8; }

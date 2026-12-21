@@ -1,0 +1,336 @@
+{
+ "version": "a4b7a33ba0cb",
+ "version_bd": "9d5eaae64f8c",
+ "pyodide": "0.28.3",
+ "paquetes_pyodide": [
+  "numpy",
+  "sqlite3",
+  "pydantic",
+  "typing-extensions",
+  "annotated-types",
+  "sniffio",
+  "idna",
+  "anyio"
+ ],
+ "wheels": [
+  "fastapi-0.115.14-py3-none-any.whl",
+  "starlette-0.46.2-py3-none-any.whl"
+ ],
+ "app_zip": "backend-796fe74d07d1.zip",
+ "bd_partes": [
+  "fleet_canarias_base.db.gz"
+ ],
+ "descarga_bytes": 35775636,
+ "archivos": [
+  {
+   "ruta": "app/backend-796fe74d07d1.zip",
+   "bytes": 282846,
+   "sha256": "796fe74d07d11ec784682d4ffbac315afb9ccc2b18b678d8d02ba667665a4544"
+  },
+  {
+   "ruta": "datos/fleet_canarias_base.db.gz",
+   "bytes": 17711573,
+   "sha256": "9d5eaae64f8c76864be1e3c10f2bfeec26c2bafefad708b66bf6b652555486d9"
+  },
+  {
+   "ruta": "index.html",
+   "bytes": 6309,
+   "sha256": "4ba6c71b92c154353fd972711bdc08c56d931b7619da01c86e3f39e678041446"
+  },
+  {
+   "ruta": "practicas/Cuaderno_Practicas_Alumno/Cuaderno_Practicas_Alumno.html",
+   "bytes": 68884,
+   "sha256": "069eaf9b022073ae36c48aca97f13857698839ee55c9b0e9a35a4a2e863cd108"
+  },
+  {
+   "ruta": "practicas/Guia_Profesor_Solucionario/Guia_Profesor_Solucionario.html",
+   "bytes": 88017,
+   "sha256": "84270372d9b112d2f4ed1c1ac7dc5497e484514b6f8c12424303505e7c4d9510"
+  },
+  {
+   "ruta": "practicas/Guia_Profesor_Solucionario/tablas/P1_criticos.csv",
+   "bytes": 1455,
+   "sha256": "8ed8d491fdf6f22231b24ec094047524162912eb2499952d42d55ed9d655c737"
+  },
+  {
+   "ruta": "practicas/Guia_Profesor_Solucionario/tablas/P1_ocupacion_previa.csv",
+   "bytes": 2109,
+   "sha256": "381741c389295790bb66ea8546cec4a088b13d762e1c26394e68d2373bc43e9d"
+  },
+  {
+   "ruta": "practicas/Guia_Profesor_Solucionario/tablas/P1_planificacion_valida.csv",
+   "bytes": 3978,
+   "sha256": "721e5b0c71d701a23baaba9222b065c72761953cf3730aa93e042b63398c1a84"
+  },
+  {
+   "ruta": "practicas/Guia_Profesor_Solucionario/tablas/P1_vencimientos.csv",
+   "bytes": 5166,
+   "sha256": "e24ee8ce6fcd1828d004a4afb93761285dafaaa64769f31099718dfef624d59b"
+  },
+  {
+   "ruta": "practicas/Guia_Profesor_Solucionario/tablas/P2_clasificacion.csv",
+   "bytes": 4209,
+   "sha256": "8618301d01fe41086a200886daa1c1811429f214f8d67606a5d9b1b3a3dd824e"
+  },
+  {
+   "ruta": "practicas/Guia_Profesor_Solucionario/tablas/P2_tabla_costes.csv",
+   "bytes": 1311,
+   "sha256": "1d8f063445e1bfcd03aaefe6084b44bff499351508646b27391e5d90db5b4649"
+  },
+  {
+   "ruta": "practicas/Guia_Profesor_Solucionario/tablas/P3_comparativa_opciones.csv",
+   "bytes": 1239,
+   "sha256": "554c37a813a0497ff436a5157460a7d47047f078324e07560e4d1fc4ae0243e4"
+  },
+  {
+   "ruta": "practicas/Guia_Profesor_Solucionario/tablas/P3_decision_optima.csv",
+   "bytes": 684,
+   "sha256": "280977e80c2f7a28bc46d8c8a2bdbe79b8990e62d947ee14904d06cbdc132452"
+  },
+  {
+   "ruta": "practicas/Guia_Profesor_Solucionario/tablas/P4_kpis_referencia.csv",
+   "bytes": 230,
+   "sha256": "6ee4a78b08744a80a9b5cd4036abb38383e9f649c6c9bec68f03340169a3c9a9"
+  },
+  {
+   "ruta": "practicas/Matriz_Trazabilidad_RA_CE/Matriz_Trazabilidad_RA_CE.html",
+   "bytes": 25900,
+   "sha256": "05ce2aed57915f91840d493dba14fff2b0215557f87c3ef3ef18d73f0dfa2d38"
+  },
+  {
+   "ruta": "practicas/Rubrica_RA_CE_0297/Rubrica_RA_CE_0297.html",
+   "bytes": 36106,
+   "sha256": "a0788e02b7be072a433d2cfdedffe6cbf399eef3b76b320277548e5aa029dbc2"
+  },
+  {
+   "ruta": "pyodide/annotated_types-0.7.0-py3-none-any.whl",
+   "bytes": 11963,
+   "sha256": "f2cffbe760f3c616b680279d54d4ae97185c69f6d68eb5b94675f73a834efb67"
+  },
+  {
+   "ruta": "pyodide/anyio-4.9.0-py3-none-any.whl",
+   "bytes": 100916,
+   "sha256": "72b5d6b66bffbc584350772be5959e4506cb3c9d4e830fc9f15d74186c9ee0c4"
+  },
+  {
+   "ruta": "pyodide/idna-3.10-py3-none-any.whl",
+   "bytes": 70442,
+   "sha256": "03afc91d39e676e8684c421beb900c09269148d67b137c3fb45b7f319e8cd8b4"
+  },
+  {
+   "ruta": "pyodide/libopenssl-1.1.1w.zip",
+   "bytes": 796824,
+   "sha256": "48965994b6ace00d3ebbc2dc1b65c11978582620f4ef6c71a50d9ea4c5fc7437"
+  },
+  {
+   "ruta": "pyodide/numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl",
+   "bytes": 3109648,
+   "sha256": "3db3c4f3e0448f4d62a85c262692f1260ccd8a91335442bd2442f21ffeddb558"
+  },
+  {
+   "ruta": "pyodide/pydantic-2.10.6-py3-none-any.whl",
+   "bytes": 431697,
+   "sha256": "6773062f6635c42f052e4e836edd4ff433c0718b2dee6714d684786e59b756eb"
+  },
+  {
+   "ruta": "pyodide/pydantic_core-2.27.2-cp313-cp313-pyodide_2025_0_wasm32.whl",
+   "bytes": 1340914,
+   "sha256": "3695112ef99b222e48e0a2837b055ec818b43ff5e2e0802e99f5d6d2dd36af7b"
+  },
+  {
+   "ruta": "pyodide/pyodide-lock.json",
+   "bytes": 3439,
+   "sha256": "5073aca29fc133eadd22e49c074a6c18174523c15828ce583263cb9466d36f35"
+  },
+  {
+   "ruta": "pyodide/pyodide.asm.js",
+   "bytes": 1073033,
+   "sha256": "b22e5831eade9ff10e6fe2c811c68688cd91f10154377b4f80debcf5bafa1e56"
+  },
+  {
+   "ruta": "pyodide/pyodide.asm.wasm",
+   "bytes": 8645967,
+   "sha256": "5effb6a1a6cc4a1a85bec4622701aa797c031e1de923cbbaf2ad47abdc4ab325"
+  },
+  {
+   "ruta": "pyodide/pyodide.js",
+   "bytes": 17331,
+   "sha256": "24a458425dcb4ea9836eb5ce26701d18cb769374e2b79247602ba605bf093278"
+  },
+  {
+   "ruta": "pyodide/pyodide.mjs",
+   "bytes": 16347,
+   "sha256": "635a6da3218fe4e5668da595acfe8b5ce77453d597d602f19a423dd250653441"
+  },
+  {
+   "ruta": "pyodide/python_stdlib.zip",
+   "bytes": 2416866,
+   "sha256": "71fee17f88a6260ec8c9c7c063533ee59c021fdc88a1ce76247378d3c4a35f4c"
+  },
+  {
+   "ruta": "pyodide/sniffio-1.3.1-py3-none-any.whl",
+   "bytes": 9560,
+   "sha256": "94160100b8695f765d7742d4d7cad8fe11a6ca9df48c49633cab5b3664fcf168"
+  },
+  {
+   "ruta": "pyodide/sqlite3-1.0.0-cp313-cp313-pyodide_2025_0_wasm32.whl",
+   "bytes": 566355,
+   "sha256": "bc9429a898016f040272b57e44c3beb7cebfa18226cc856d0b4abca88c8ceea7"
+  },
+  {
+   "ruta": "pyodide/ssl-1.0.0-cp313-cp313-pyodide_2025_0_wasm32.whl",
+   "bytes": 65169,
+   "sha256": "68e1ac39f5e5a83d0eda2baec3771d5322a04c0bc5d6395db2cd6ff0ef57b00a"
+  },
+  {
+   "ruta": "pyodide/typing_extensions-4.14.1-py3-none-any.whl",
+   "bytes": 43906,
+   "sha256": "cacfad0508850d9e87aaa4ba2af8c8fcd392cbb5a3c7ad33e76ab907da34544c"
+  },
+  {
+   "ruta": "static/css/app.css",
+   "bytes": 58144,
+   "sha256": "519d3b9508f3782df636899a807fc78bcaa6f0aefb1387d6bbbc97ccfdf315a5"
+  },
+  {
+   "ruta": "static/css/web.css",
+   "bytes": 7098,
+   "sha256": "74ea2587dfe613c30efa5362f5bbca1bf7b4ed6c3eb8f5e29c6ee216f2e8c013"
+  },
+  {
+   "ruta": "static/js/api.js",
+   "bytes": 6998,
+   "sha256": "db5b96d15c21291bebde1356da95c5b6966bf65cbb93aeaa02a338325395df20"
+  },
+  {
+   "ruta": "static/js/app.js",
+   "bytes": 8934,
+   "sha256": "a735d3003cb1c0ded9feda2c430fd4870c0c320ef86e8c817680b21e98326dfb"
+  },
+  {
+   "ruta": "static/js/componentes/ficha.js",
+   "bytes": 11867,
+   "sha256": "3a545ff2ad2309d12533c52563545dac0994bbea4a5b5e362230cb304dda9c7e"
+  },
+  {
+   "ruta": "static/js/componentes/otmodal.js",
+   "bytes": 15384,
+   "sha256": "07fca9d82d644a7164abf0159234416cb17a7ea014e5186890610d8938599382"
+  },
+  {
+   "ruta": "static/js/estado.js",
+   "bytes": 3909,
+   "sha256": "812639e03e601c3fa798b9debfcbf49c0445da5853596d1402981cb874b223d8"
+  },
+  {
+   "ruta": "static/js/miniaturas.js",
+   "bytes": 20189,
+   "sha256": "56e3e50868124f0c09cb7ad105aeafe16eebb1891ab374eacfcd2eba5e6dd829"
+  },
+  {
+   "ruta": "static/js/util.js",
+   "bytes": 16947,
+   "sha256": "0604e6acbd7d2ef27dd06f8b701f1ea0b85b561df60875123f622fba2f743280"
+  },
+  {
+   "ruta": "static/js/vistas/mapa.js",
+   "bytes": 35164,
+   "sha256": "62f1afe5f1a8406fbde8e5ba9b54ea81f2eeb9e71a57f59ec36a2b5e94074cb7"
+  },
+  {
+   "ruta": "static/js/vistas/ots.js",
+   "bytes": 12157,
+   "sha256": "9739f53a7329c152ad56cff7fdf4aeff36b8b5af164dc925ec62d270b708bc9e"
+  },
+  {
+   "ruta": "static/js/vistas/panel.js",
+   "bytes": 18145,
+   "sha256": "ccfd1277440bab5950216d4f0dd3aeebce4c30f4419148a3eb13a62c58c8702b"
+  },
+  {
+   "ruta": "static/js/vistas/planificacion.js",
+   "bytes": 29056,
+   "sha256": "9fa554bc86b3db9bd2d1f6e1fd9d4d8cf9e6df0716392242455db087df8964ab"
+  },
+  {
+   "ruta": "static/js/vistas/practicas.js",
+   "bytes": 23170,
+   "sha256": "eee98608ecff1f8615d1a3b257cd918be27d794168cf73d247298a3d9df6e7b9"
+  },
+  {
+   "ruta": "static/js/vistas/vehiculos.js",
+   "bytes": 7288,
+   "sha256": "d91075f04f64f87c89992140e996b90128de7ce44958266432ecb9548532784d"
+  },
+  {
+   "ruta": "static/js/web/arranque_web.js",
+   "bytes": 15920,
+   "sha256": "480e19f5c6e0b4bd48d4268308665f70536a74cb4977c9bf25eaff1fae80dc24"
+  },
+  {
+   "ruta": "static/js/web/nube_web.js",
+   "bytes": 21987,
+   "sha256": "8ddc3c7e892f588576c6119c2487c460408233fa2323cee23d7c52e2abd0f09b"
+  },
+  {
+   "ruta": "static/js/web/worker_pyodide.js",
+   "bytes": 16274,
+   "sha256": "0525faf791efec1b3abd870b016894b57eb0d815bb83cbeb6536caf69d44069b"
+  },
+  {
+   "ruta": "static/js/ws.js",
+   "bytes": 2144,
+   "sha256": "c352ef500e4136931de49196aab317fc07628db8d9643f4dec54f128ead4bd03"
+  },
+  {
+   "ruta": "static/vendor/chart.umd.min.js",
+   "bytes": 222343,
+   "sha256": "aa7281a46b2bee72d57d87f710ff7d4e085b6c44681b0eb79556dd2513c96ea8"
+  },
+  {
+   "ruta": "static/vendor/images/layers-2x.png",
+   "bytes": 1259,
+   "sha256": "066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf"
+  },
+  {
+   "ruta": "static/vendor/images/layers.png",
+   "bytes": 696,
+   "sha256": "1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6"
+  },
+  {
+   "ruta": "static/vendor/images/marker-icon-2x.png",
+   "bytes": 2464,
+   "sha256": "00179c4c1ee830d3a108412ae0d294f55776cfeb085c60129a39aa6fc4ae2528"
+  },
+  {
+   "ruta": "static/vendor/images/marker-icon.png",
+   "bytes": 1466,
+   "sha256": "574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437"
+  },
+  {
+   "ruta": "static/vendor/images/marker-shadow.png",
+   "bytes": 618,
+   "sha256": "264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da"
+  },
+  {
+   "ruta": "static/vendor/leaflet.css",
+   "bytes": 14806,
+   "sha256": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6"
+  },
+  {
+   "ruta": "static/vendor/leaflet.js",
+   "bytes": 147552,
+   "sha256": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a"
+  },
+  {
+   "ruta": "wheels/fastapi-0.115.14-py3-none-any.whl",
+   "bytes": 95514,
+   "sha256": "6c0c8bf9420bd58f565e585036d971872472b4f7d3f6c73b698e10cffdefb3ca"
+  },
+  {
+   "ruta": "wheels/starlette-0.46.2-py3-none-any.whl",
+   "bytes": 72037,
+   "sha256": "595633ce89f8ffa71a015caed34a5b2dc1c0cdb3f0f1fbd1e69339cf2abeec35"
+  }
+ ]
+}

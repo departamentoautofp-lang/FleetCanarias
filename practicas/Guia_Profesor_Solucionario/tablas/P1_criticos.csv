@@ -1,0 +1,19 @@
+﻿matricula;marca;modelo;isla;sede;criterio;campo;valor;umbral
+9463-MCY;Opel;Corsa;TF;TFN;frenos_isla_montanosa;desgaste_frenos_pct;94,4;92,0
+8734-NXP;Toyota;Aygo X;TF;SCT;frenos_isla_montanosa;desgaste_frenos_pct;96,0;92,0
+9284-PXN;Peugeot;3008;TF;SCT;frenos_isla_montanosa;desgaste_frenos_pct;96,0;92,0
+8133-LWW;Seat;Ibiza;TF;CAD;frenos_isla_montanosa;desgaste_frenos_pct;96,0;92,0
+3875-PPY;Toyota;Yaris;TF;SCT;frenos_isla_montanosa;desgaste_frenos_pct;93,1;92,0
+1286-NYG;Fiat;Doblò;TF;SCT;frenos_isla_montanosa;desgaste_frenos_pct;96,0;92,0
+0607-MYC;Renault;Clio;GC;PRI;bateria_zona_calida;tension_12v;11,25;11,8
+3205-KPY;Kia;Niro;GC;MAS;bateria_zona_calida;tension_12v;11,25;11,8
+0388-LVC;Volkswagen;Golf;LZ;PCA;bateria_zona_calida;tension_12v;11,8;11,8
+7984-LPF;Kia;Sportage;LZ;ACE;bateria_zona_calida;tension_12v;10,8;11,8
+5588-MGP;Seat;Ibiza;LZ;ACE;bateria_zona_calida;tension_12v;11,8;11,8
+5629-KVR;Toyota;RAV4;LZ;ARR;bateria_zona_calida;tension_12v;11,8;11,8
+0281-MZD;Ford;Kuga;FV;MJB;bateria_zona_calida;tension_12v;11,5;11,8
+6973-LCF;Toyota;Yaris;FV;FUE;bateria_zona_calida;tension_12v;11,8;11,8
+0460-NGP;Hyundai;Tucson;LP;LLA;frenos_isla_montanosa;desgaste_frenos_pct;96,0;92,0
+6808-NDJ;Toyota;Corolla;LP;SPC;frenos_isla_montanosa;desgaste_frenos_pct;96,0;92,0
+1113-NYB;Dacia;Sandero;LP;LLA;frenos_isla_montanosa;desgaste_frenos_pct;96,0;92,0
+8795-MFV;Fiat;Panda;LP;LLA;frenos_isla_montanosa;desgaste_frenos_pct;93,3;92,0

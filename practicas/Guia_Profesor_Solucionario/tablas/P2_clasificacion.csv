@@ -1,0 +1,26 @@
+﻿matricula;marca;modelo;isla;clasificacion;prob_fallo_30d;health_score;sistema;prioridad_recomendada;coste_actuar_ahora_eur;coste_si_falla_eur;ahorro_si_falla_eur;causa
+0085-RNK;Toyota;C-HR;GC;Falsa alarma;0,2686;72,2;Electrónica/ADAS;;271,33;514,21;242,88;DTC detectado una sola vez y borrado en el siguiente ciclo de arranque
+0601-NDN;Volkswagen;Polo;TF;Monitorización;0,1107;85,9;Refrigeración;;185,81;356,01;170,2;Desviación térmica moderada de unos +8 ºC sin DTC
+0820-RDW;Hyundai;i20;FV;Monitorización;0,1421;66,1;Eléctrico 12V;;197,92;524,48;326,56;Batería de 12 V a 12,2 V con ligera tendencia a la baja
+0948-NDS;Nissan;Juke;TF;Monitorización;0,1079;85,8;Electrónica/ADAS;;271,33;514,21;242,88;DTC intermitente con solo 3 ocurrencias
+1096-NVZ;Hyundai;i30;LZ;Falsa alarma;0,0933;87,1;Electrónica/ADAS;;271,33;514,21;242,88;"Alerta TPMS por descenso nocturno de temperatura; la presión en frío es normal"
+1280-NTM;Kia;Sportage;GC;Parada preventiva;0,4061;64,8;Refrigeración;Alta;185,81;356,01;170,2;Desviación térmica del refrigerante de más de +11 ºC y DTC P0217 intermitente
+1784-RHH;Seat;Ibiza;TF;Falsa alarma;0,0918;88,0;Electrónica/ADAS;;271,33;514,21;242,88;"Caída puntual de 12 V tras tres semanas parado; recuperada al arrancar"
+1970-RGP;Opel;Mokka;LZ;Parada preventiva;0,2483;47,2;Eléctrico 12V;Alta;197,92;524,48;326,56;Batería de 12 V por debajo de 11,9 V con caída sostenida semana a semana
+3492-RFJ;Hyundai;Kona;TF;Falsa alarma;0,0839;88,3;Electrónica/ADAS;;271,33;514,21;242,88;"Alerta TPMS por descenso nocturno de temperatura; la presión en frío es normal"
+3687-PDP;Fiat;500;GC;Falsa alarma;0,0892;87,3;Electrónica/ADAS;;271,33;514,21;242,88;"Caída puntual de 12 V tras tres semanas parado; recuperada al arrancar"
+3932-RLJ;Kia;Ceed;FV;Parada preventiva;0,229;51,2;Eléctrico 12V;Alta;197,92;524,48;326,56;Batería de 12 V por debajo de 11,9 V con caída sostenida semana a semana
+5060-PXD;Hyundai;i20;GC;Monitorización;0,1257;65,8;Frenos;;201,68;434,27;232,59;Desgaste de frenos del 85 % (en el umbral) sin otras señales
+5386-PVB;Seat;Ateca;FV;Falsa alarma;0,1771;79,1;Electrónica/ADAS;;271,33;514,21;242,88;DTC detectado una sola vez y borrado en el siguiente ciclo de arranque
+5608-NBV;Kia;Picanto;FV;Monitorización;0,1158;85,3;Refrigeración;;185,81;356,01;170,2;Desviación térmica moderada de unos +8 ºC sin DTC
+5666-LFS;Peugeot;3008;TF;Parada preventiva;0,3198;68,9;Refrigeración;Alta;185,81;356,01;170,2;Desviación térmica del refrigerante de más de +11 ºC y DTC P0217 intermitente
+6660-NLJ;Ford;Kuga;GC;Parada preventiva;0,5518;31,1;Electrónica/ADAS;Alta;271,33;514,21;242,88;DTC intermitentes repetidos (6-7 ocurrencias) en la unidad de control y Health Score crítico
+6825-NDW;Toyota;Corolla;TF;Parada preventiva;0,2455;44,4;Frenos;Alta;201,68;434,27;232,59;Frenos con desgaste superior al 92 % en isla montañosa y frenadas fuertes crecientes
+7147-PTD;Peugeot;3008;TF;Monitorización;0,1388;66,0;Frenos;;201,68;434,27;232,59;Desgaste de frenos del 85 % (en el umbral) sin otras señales
+7558-RRF;Dacia;Duster;LG;Parada preventiva;0,282;43,5;Frenos;Alta;201,68;434,27;232,59;Frenos con desgaste superior al 92 % en isla montañosa y frenadas fuertes crecientes
+7765-RRG;Opel;Mokka;LP;Monitorización;0,1684;64,2;Frenos;;201,68;434,27;232,59;Desgaste de frenos del 85 % (en el umbral) sin otras señales
+8188-RNK;Dacia;Duster;GC;Monitorización;0,1259;68,8;Eléctrico 12V;;197,92;524,48;326,56;Batería de 12 V a 12,2 V con ligera tendencia a la baja
+8496-KHP;Renault;Kangoo Van;LZ;Parada preventiva;0,39;38,5;Electrónica/ADAS;Alta;271,33;514,21;242,88;DTC intermitentes repetidos (6-7 ocurrencias) en la unidad de control y Health Score crítico
+8763-NTR;Dacia;Sandero;GC;Monitorización;0,113;85,6;Electrónica/ADAS;;271,33;514,21;242,88;DTC intermitente con solo 3 ocurrencias
+8853-RDG;Ford;Transit Connect;LZ;Monitorización;0,1257;69,8;Eléctrico 12V;;197,92;524,48;326,56;Batería de 12 V a 12,2 V con ligera tendencia a la baja
+9908-RMZ;Hyundai;i30;LP;Parada preventiva;0,2957;39,6;Frenos;Alta;201,68;434,27;232,59;Frenos con desgaste superior al 92 % en isla montañosa y frenadas fuertes crecientes

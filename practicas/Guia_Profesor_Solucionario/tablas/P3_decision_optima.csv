@@ -1,0 +1,7 @@
+﻿referencia;isla;n_ots;cantidad;tipo;origen;plazo_dias;fecha_llegada;coste_suministro_eur;coste_downtime_eur;coste_total_eur;downtime_h;coste_si_pedido_peninsula_eur
+BOM-COM01;LZ;4;4;Traspaso;TF;8,41;2026-12-23 17:48;388,0;3262,43;3650,43;807,4;5078,0
+BOM-COM01;LP;2;2;Traspaso;TF;8,19;2026-12-23 12:30;195,0;1588,38;1783,38;393,1;2594,0
+CLI-COM01;LZ;4;4;Traspaso;GC;8,26;2026-12-23 14:12;258,0;3204,23;3462,23;793,0;7074,0
+CLI-COM01;LP;2;2;Traspaso;TF;8,19;2026-12-23 12:30;195,0;1588,38;1783,38;393,1;3592,0
+TUR-01;LZ;2;2;Traspaso;TF;9,41;2026-12-24 17:48;388,0;1825,22;2213,22;451,7;4206,0
+TUR-01;LP;1;1;Traspaso;TF;9,19;2026-12-24 12:30;195,0;891,19;1086,19;220,6;2158,0
