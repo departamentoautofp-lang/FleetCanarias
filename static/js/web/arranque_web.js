@@ -26,10 +26,41 @@ const nuevaPestana = $('#carga-pestana');
 if (nuevaPestana) { nuevaPestana.href = location.href; nuevaPestana.hidden = !enIframe; }
 
 // ------------------------------------------------------------------------------------------ service worker
+function montarAvisoDemo() {
+  if (document.getElementById('aviso-demo')) return;
+  const caja = document.createElement('div');
+  caja.id = 'aviso-demo'; caja.setAttribute('role', 'status');
+  caja.style.cssText = 'position:fixed;left:1rem;bottom:1rem;z-index:99998;background:#7a1f1f;color:#fff;'
+    + 'padding:.6rem 1rem;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);font:14px system-ui,sans-serif;display:flex;gap:.8rem;align-items:center;max-width:min(560px,60vw)';
+  caja.textContent = 'Modo demostración: puede mirar, pero no hacer prácticas ni cambios. Inicie sesión con su usuario para usarla.';
+  const btn = document.createElement('button');
+  btn.textContent = 'Iniciar sesión';
+  btn.style.cssText = 'background:#fff;color:#7a1f1f;border:0;border-radius:8px;padding:.4rem .8rem;font-weight:600;cursor:pointer;white-space:nowrap';
+  btn.addEventListener('click', () => { olvidarSesion(); try { sessionStorage.removeItem('fleet_sin_usuario'); } catch (e) { /* ignorar */ } location.reload(); });
+  caja.appendChild(btn); document.body.appendChild(caja);
+}
+
+function avisarVersionNueva() {
+  if (document.getElementById('aviso-version')) return;
+  const caja = document.createElement('div');
+  caja.id = 'aviso-version'; caja.setAttribute('role', 'alert');
+  caja.style.cssText = 'position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:99999;background:#0b2a4a;color:#fff;'
+    + 'padding:.7rem 1rem;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);font:14px system-ui,sans-serif;display:flex;gap:.8rem;align-items:center';
+  caja.textContent = 'Hay una versión nueva de FleetCanarias. Su avance está guardado.';
+  const btn = document.createElement('button');
+  btn.textContent = 'Recargar ahora';
+  btn.style.cssText = 'background:#f5a300;color:#1b1b1b;border:0;border-radius:8px;padding:.4rem .8rem;font-weight:600;cursor:pointer';
+  btn.addEventListener('click', () => location.reload());
+  caja.appendChild(btn); document.body.appendChild(caja);
+}
 async function registrarSW() {
   if (!('serviceWorker' in navigator)) return false;
   try {
+    // Si ya había una versión guardada y llega otra nueva, se avisa para recargar: así la interfaz y el
+    // simulador siempre son de la misma versión.
+    if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', avisarVersionNueva, { once: true });
     const reg = await navigator.serviceWorker.register('sw.js', { scope: './' });
+    reg.update().catch(() => {});
     await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, 4000))]);
     if (!navigator.serviceWorker.controller && reg.active) {
       await new Promise((r) => { navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }); setTimeout(r, 1500); });
@@ -49,6 +80,8 @@ function llamar(msg, transfer) {
   return new Promise((res, rej) => { const id = ++seq; pendientes.set(id, { res, rej }); worker.postMessage({ ...msg, id }, transfer || []); });
 }
 const ES_MUTANTE = (m) => m !== 'GET' && m !== 'HEAD';
+// En modo demostración (sin usuario) solo se permite mover el reloj simulado para ver la flota en marcha.
+const RUTAS_DEMO = ['/api/sim/velocidad'];
 
 function nombreDe(cabeceras, defecto) {
   const cd = (cabeceras.find(([k]) => k.toLowerCase() === 'content-disposition') || [])[1] || '';
@@ -66,6 +99,10 @@ async function transporte(ruta, opts = {}) {
   const metodo = String(opts.method || 'GET').toUpperCase();
   const cabeceras = Object.entries(opts.headers || {}).map(([k, v]) => [k, String(v)]);
   if (ES_MUTANTE(metodo) && ruta.split('?')[0] !== '/api/sim/velocidad') { ultimaMutacion = Date.now(); estadoWeb.pendiente = true; }
+  if (estadoWeb.demo && ES_MUTANTE(metodo) && !RUTAS_DEMO.includes(ruta.split('?')[0])) {
+    const cuerpo = JSON.stringify({ detail: 'Modo demostración: puede mirar todo, pero para usar la aplicación inicie sesión con su usuario.' });
+    return new Response(cuerpo, { status: 403, headers: { 'content-type': 'application/json' } });
+  }
   const r = await llamar({ tipo: 'peticion', metodo, ruta, cabeceras, cuerpo: opts.body });
   const sinCuerpo = [101, 204, 205, 304].includes(r.estado);
   if (metodo === 'POST' && ruta.split('?')[0] === '/api/practicas/entregar' && r.estado === 200) {
@@ -180,7 +217,7 @@ async function iniciarSesionNube(cfg, cliente) {
     if (guardada) sesion = guardada;
     else if (modoSinUsuario() || (!cfg.requerir_login)) return { sesion: null };
     else {
-      const r = await pedirLogin({ cliente, permitirSinUsuario: cfg.permitir_sin_usuario, aviso });
+      const r = await pedirLogin({ cliente, permitirSinUsuario: cfg.permitir_sin_usuario && (cfg.demo_sin_usuario !== false ? 'demo' : true), aviso });
       if (r === 'local') { fijarSinUsuario(); return { sesion: null }; }
       sesion = r; guardarSesion(sesion);
     }
@@ -212,8 +249,9 @@ async function main() {
     if (ui.cuadro) ui.cuadro.hidden = !!(!sesionGuardada() && !modoSinUsuario() && cfg.requerir_login);
     ({ sesion, progreso: progresoNube, sinRed } = await iniciarSesionNube(cfg, cliente));
     ignorarLocal = tomarIgnorarLocal();
+    if (!sesion && cfg.demo_sin_usuario !== false) { estadoWeb.demo = true; ignorarLocal = true; }
     if (ui.cuadro) ui.cuadro.hidden = false;
-    worker.postMessage({ tipo: 'arrancar', persistir: true, usuario: sesion ? sesion.usuario.usuario : null, progreso: progresoNube, ignorarLocal });
+    worker.postMessage({ tipo: 'arrancar', persistir: !estadoWeb.demo, usuario: sesion ? sesion.usuario.usuario : null, progreso: progresoNube, ignorarLocal });
   } else {
     worker.postMessage({ tipo: 'iniciar', persistir: true });
   }
@@ -228,7 +266,7 @@ async function main() {
   if (ui.cuadro) ui.cuadro.hidden = true;
   document.body.classList.add('web-lista');
   if (cliente) await montarNube(cfg, cliente, sesion, info, sinRed);
-  if (!info.persistencia && !sesion) {
+  if (!info.persistencia && !sesion && !estadoWeb.demo) {
     const { toast } = await import('../util.js');
     toast(enIframe ? 'Está usando FleetCanarias dentro de otra página: no se guardará su trabajo al recargar. Abra la aplicación en una pestaña nueva para conservarlo.' : 'Este navegador no permite guardar datos: su trabajo no se conservará al recargar.', 'aviso', 15000);
   }
@@ -243,7 +281,8 @@ async function main() {
 async function montarNube(cfg, cliente, sesion, info, sinRed) {
   const { toast } = await import('../util.js');
   if (!sesion) {                                  // sin usuario: si la nube es opcional se ofrece iniciar sesión
-    if (!cfg.requerir_login || modoSinUsuario()) montarBotonEntrar(() => { olvidarSesion(); try { sessionStorage.removeItem('fleet_sin_usuario'); } catch (e) { /* ignorar */ } location.reload(); });
+    if (estadoWeb.demo) { montarAvisoDemo(); document.body.classList.add('modo-demo'); }
+    if (!cfg.requerir_login || modoSinUsuario() || estadoWeb.demo) montarBotonEntrar(() => { olvidarSesion(); try { sessionStorage.removeItem('fleet_sin_usuario'); } catch (e) { /* ignorar */ } location.reload(); });
     return;
   }
   const nube = new Nube({

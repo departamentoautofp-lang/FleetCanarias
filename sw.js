@@ -1,11 +1,11 @@
 /* Service worker de FleetCanarias (versión web). Guarda en caché todos los recursos estáticos para que las
    siguientes cargas sean rápidas y funcione sin conexión. La versión (hash del contenido) renueva la caché. */
-const VERSION = '7cb7efdae363';
+const VERSION = 'dae412722d77';
 const CACHE = 'fleetcanarias-web-' + VERSION;
 const PRECARGA = ["./", "index.html", "manifiesto.json", "static/css/app.css", "static/css/web.css", "static/vendor/leaflet.css", "static/vendor/leaflet.js", "static/vendor/chart.umd.min.js", "static/js/web/arranque_web.js", "static/js/web/worker_pyodide.js", "static/js/web/nube_web.js", "static/js/app.js"];
 
 self.addEventListener('install', (ev) => {
-  ev.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECARGA)).then(() => self.skipWaiting()));
+  ev.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECARGA.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (ev) => {

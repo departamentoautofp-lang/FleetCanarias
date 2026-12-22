@@ -4,7 +4,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 const hora = (ms) => new Date(ms).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
 
-export const CONFIG_DEFECTO = { url_nube: '', requerir_login: true, permitir_sin_usuario: true };
+export const CONFIG_DEFECTO = { url_nube: '', requerir_login: true, permitir_sin_usuario: true, demo_sin_usuario: true };
 const CLAVE_SESION = 'fleet_sesion';
 const CLAVE_ULTIMO = 'fleet_ultimo_usuario';
 const CLAVE_SIN_USUARIO = 'fleet_sin_usuario';
@@ -96,7 +96,7 @@ export function pedirLogin({ cliente, permitirSinUsuario, usuarioFijo = null, av
         </div>
         <p class="login-error" id="login-error" role="alert" hidden></p>
         <button type="submit" id="login-entrar" class="login-btn">Entrar</button>
-        ${permitirSinUsuario ? '<a href="#" id="login-local" class="login-enlace">Usar sin usuario (solo este navegador)</a>' : ''}
+        ${permitirSinUsuario ? '<a href="#" id="login-local" class="login-enlace">' + (permitirSinUsuario === 'demo' ? 'Ver la demostración sin usuario (solo mirar)' : 'Usar sin usuario (solo este navegador)') + '</a>' : ''}
         <p class="login-prep" id="login-prep" aria-live="polite"></p>
       </form>`;
     document.body.append(capa);

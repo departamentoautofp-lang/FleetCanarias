@@ -1,7 +1,7 @@
 # Publicar FleetCanarias (versión web, sin servidor)
 
 Esta carpeta (`web_dist/`) es la aplicación completa: **todo se ejecuta en el navegador del alumno** (Python + SQLite +
-numpy con Pyodide/WebAssembly). No hay servidor, ni base de datos remota, ni CDN externos. Versión de esta compilación: `7cb7efdae363`.
+numpy con Pyodide/WebAssembly). No hay servidor, ni base de datos remota, ni CDN externos. Versión de esta compilación: `dae412722d77`.
 
 ## 1. GitHub Pages
 1. Cree un repositorio (p. ej. `fleetcanarias-web`) y suba **el contenido** de `web_dist/` a la raíz de la rama `main`

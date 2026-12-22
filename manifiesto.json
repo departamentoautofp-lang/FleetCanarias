@@ -1,5 +1,5 @@
 {
- "version": "7cb7efdae363",
+ "version": "dae412722d77",
  "version_bd": "9d5eaae64f8c",
  "pyodide": "0.28.3",
  "paquetes_pyodide": [
@@ -259,8 +259,8 @@
   },
   {
    "ruta": "static/js/vistas/practicas.js",
-   "bytes": 25961,
-   "sha256": "e66fdda0c787c2f3778c1e975804d076588d35725cc7340b6431afb16cb9621b"
+   "bytes": 26098,
+   "sha256": "d958227edd14c2064a9b6752b7695837ed1369fc1ce9870b2e2fc8d6b892cf48"
   },
   {
    "ruta": "static/js/vistas/vehiculos.js",
@@ -269,13 +269,13 @@
   },
   {
    "ruta": "static/js/web/arranque_web.js",
-   "bytes": 15920,
-   "sha256": "480e19f5c6e0b4bd48d4268308665f70536a74cb4977c9bf25eaff1fae80dc24"
+   "bytes": 19040,
+   "sha256": "30166b52de0d39644bffc2cc498ed98c1b102bdfd0b19ef598b9f7db586c9752"
   },
   {
    "ruta": "static/js/web/nube_web.js",
-   "bytes": 21987,
-   "sha256": "8ddc3c7e892f588576c6119c2487c460408233fa2323cee23d7c52e2abd0f09b"
+   "bytes": 22105,
+   "sha256": "030ebdecced942f4fc28d4712ce9ef1d5c53c1f3d052bb982612fadc914c8000"
   },
   {
    "ruta": "static/js/web/worker_pyodide.js",

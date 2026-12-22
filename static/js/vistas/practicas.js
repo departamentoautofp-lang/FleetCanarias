@@ -280,7 +280,8 @@ export async function montar(el) {
       vaciar(cajaEsc, ...escenarios.map((e) => {
         const cod = String(e.practica || e.codigo || e.id || '').toUpperCase();
         const objetivo = (Array.isArray(e.objetivos) && e.objetivos[0]) || e.descripcion || e.resumen || '';
-        const valida = PRACTICAS.some(([c]) => c === cod);
+        const valida = /^P\d+$/.test(cod);
+        if (valida && ![...practica.options].some((o) => o.value === cod)) practica.append(h('option', { value: cod }, `${cod} · ${e.titulo || cod}`));
         return h('article', { class: 'escenario', dataset: { practica: cod } },
           h('div', { class: 'e-cab' }, h('span', { class: 'e-cod' }, cod), h('span', { class: 'e-en-curso' }, 'En curso')),
           h('h3', {}, e.titulo || e.nombre || cod),
