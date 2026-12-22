@@ -6,6 +6,7 @@ import {
   ISLAS, NOMBRE_ISLA, opciones, selector, placa, medidor, icono, esqueleto,
 } from '../util.js';
 import { abrirOT, nuevaOT } from './otmodal.js';
+import { marcar, marcarAlVer } from '../tutorial.js';
 
 let actual = null;       // id de vehículo abierto
 let datos = null;
@@ -31,6 +32,7 @@ export async function abrirFicha(id) {
     h('div', { class: 'ficha-esqueleto', 'aria-hidden': 'true' }, esqueleto('100%', '6rem'), esqueleto('100%', '3rem'), esqueleto('100%', '9rem'), esqueleto('100%', '6rem')));
   E.emit('ficha', id);
   await cargar();
+  if (datos && actual === id) marcar('ficha');
   clearInterval(refresco);
   refresco = setInterval(() => { if (!document.hidden && E.sim.velocidad !== 'pausa') cargar(true); }, 3000);
 }
@@ -98,7 +100,9 @@ function pintar() {
       h('p', { class: 'muted', style: { marginTop: '0.5rem', marginBottom: 0 } }, `VIN `, h('span', { class: 'mono' }, v.vin), ` · ${v.segmento} · ${v.transmision}`)));
   }
   // DTC
-  cuerpo.append(h('section', { class: 'bloque' }, h('h3', {}, `Códigos DTC (${dtc.length})`),
+  const tituloDtc = h('h3', {}, `Códigos DTC (${dtc.length})`);
+  if (dtc.length) marcarAlVer(tituloDtc, 'ficha_dtc');
+  cuerpo.append(h('section', { class: 'bloque' }, tituloDtc,
     dtc.length ? h('div', { class: 'etiquetas' }, dtc.slice(0, 12).map((d) => h('span', { class: 'chip dtc', title: `${d.descripcion} · ${d.estado} · ${d.ocurrencias} oc. · ${fmtFecha(d.fecha)}` }, d.codigo))) : h('p', { class: 'muted', style: { margin: 0 } }, 'Sin códigos de avería registrados.'),
     dtc.length ? h('ul', { class: 'lista-simple', style: { marginTop: '0.6rem' } }, dtc.slice(0, 4).map((d) => h('li', {}, h('strong', { class: 'mono' }, d.codigo), ` · ${d.descripcion} `, h('small', {}, `${d.estado} · ${d.ocurrencias} oc.`)))) : null));
   // alertas
@@ -109,7 +113,7 @@ function pintar() {
       a.atendida ? h('small', {}, ' · atendida') : h('button', { class: 'btn btn-peq', type: 'button', style: { marginLeft: '0.4rem' }, onclick: () => atender(a.id) }, 'Atender'))))
       : h('p', { class: 'muted', style: { margin: 0 } }, 'Sin alertas.')));
   // predictivo
-  if (p) cuerpo.append(bloquePredictivo(p));
+  if (p) { const bp = bloquePredictivo(p); cuerpo.append(bp); marcarAlVer(bp.querySelector('h3'), 'predictivo'); }
   // OTs
   cuerpo.append(h('section', { class: 'bloque' }, h('h3', {}, `Órdenes de trabajo (${ots.length})`),
     ots.length ? h('ul', { class: 'lista-simple' }, ots.slice(0, 8).map((o) => h('li', {},
@@ -161,8 +165,10 @@ async function accionAveria(v) {
 }
 
 function accionTraslado(v) {
+  const destinos = ISLAS.filter(([c]) => c !== v.isla && E.flota.islas.includes(c));
+  if (!destinos.length) { toast('En esta práctica toda la flota está en una sola isla: no hay traslados.', 'info'); return; }
   const sel = h('select', { id: 'tr-isla' });
-  opciones(sel, ISLAS.filter(([c]) => c !== v.isla));
+  opciones(sel, destinos);
   modal({
     titulo: `Asignar traslado de ${v.matricula}`, ancho: '26rem',
     cuerpo: h('div', { class: 'campo' }, h('label', { for: 'tr-isla' }, `Isla de destino (origen: ${NOMBRE_ISLA[v.isla]})`), sel,

@@ -1,4 +1,5 @@
 // Estado global de la interfaz: tema, sesión de práctica, reloj simulado y telemetría en vivo (arrays tipados).
+import { ISLAS } from './util.js';
 
 const oyentes = new Map();
 export function on(evento, fn) {
@@ -49,6 +50,7 @@ export const sim = { fecha: '—', velocidad: 'pausa', k: null, ws: 'conectando'
 export const flota = {
   n: 0, ids: new Int32Array(0), lat: new Float64Array(0), lon: new Float64Array(0),
   est: new Uint8Array(0), hl: new Uint8Array(0), indice: new Map(), version: 0, completas: 0, deltas: 0,
+  islas: ISLAS.map(([c]) => c),   // islas con flota en la sesión (las 7 salvo en las prácticas)
 };
 
 export function aplicarTrama(t) {
@@ -66,6 +68,7 @@ export function aplicarTrama(t) {
     flota.indice = new Map();
     for (let i = 0; i < flota.ids.length; i++) flota.indice.set(flota.ids[i], i);
     flota.version++; flota.completas++;
+    if (t.islas && t.islas.join() !== flota.islas.join()) { flota.islas = [...t.islas]; emit('islas', flota.islas); }
     emit('trama', { tipo: 'completa', cambios: null });
   } else if (t.tipo === 'delta') {
     if (!flota.n) return false; // delta sin base: el cliente WS pedirá la completa

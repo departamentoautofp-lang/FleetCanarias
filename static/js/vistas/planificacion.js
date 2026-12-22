@@ -1,5 +1,6 @@
 // Vista 5: Calendario Gantt (bahías), Recambios/Traslados (ferry vs península) y Preventivo (semáforo de flota).
 import { api } from '../api.js';
+import { marcar } from '../tutorial.js';
 import * as E from '../estado.js';
 import {
   h, vaciar, fmtNum, fmtEur, fmtFecha, fmtPct, selector, opciones, toast, modal, confirmar, debounce, sumarDias, fechaISO,
@@ -30,10 +31,13 @@ export async function montar(el) {
     tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.id === `tab-${k}`)));
     for (const [id, p] of Object.entries(paneles)) p.style.display = id === k ? 'flex' : 'none';
     cargadores[k]?.();
+    if (location.hash.startsWith('#/planificacion')) marcar(k);
   }
+  // «#/planificacion/recambios» abre directamente esa pestaña
+  const pestanaDelHash = () => { const k = location.hash.split('/')[2]; return paneles[k] ? k : null; };
 
   // ================================================================ GANTT
-  const g = { isla: 'TF', sedeId: '', auto: true, vista: 'semana', desde: E.sim.fecha && E.sim.fecha !== '—' ? E.sim.fecha.slice(0, 10) : '2026-12-15', colorPor: 'tipo', datos: null, sedes: [] };
+  const g = { isla: E.flota.islas.includes('TF') ? 'TF' : E.flota.islas[0], sedeId: '', auto: true, vista: 'semana', desde: E.sim.fecha && E.sim.fecha !== '—' ? E.sim.fecha.slice(0, 10) : '2026-12-15', colorPor: 'tipo', datos: null, sedes: [] };
   const caja = h('div', { class: 'gantt-caja', tabindex: 0, role: 'region', 'aria-label': 'Calendario Gantt de bahías' });
   const infoG = h('span', { role: 'status', class: 'muted' });
   const leyG = h('div', { class: 'leyenda-linea' });
@@ -189,7 +193,7 @@ export async function montar(el) {
   }
   function dialogoPlanificar() {
     const hoy = E.sim.fecha.slice(0, 10);
-    const chk = Object.fromEntries(ISLAS.map(([c]) => [c, h('input', { type: 'checkbox', id: `pl-${c}`, checked: c === 'TF' || c === 'GC' })]));
+    const chk = Object.fromEntries(ISLAS.map(([c]) => [c, h('input', { type: 'checkbox', id: `pl-${c}`, checked: E.flota.islas.includes(c) && (c === 'TF' || c === 'GC' || !E.flota.islas.some((x) => x === 'TF' || x === 'GC')) })]));
     const d0 = h('input', { type: 'date', id: 'pl-d0', value: sumarDias(hoy, 1) });
     const d1 = h('input', { type: 'date', id: 'pl-d1', value: sumarDias(hoy, 30) });
     const ocu = h('input', { type: 'number', id: 'pl-ocu', min: '10', max: '100', step: '5', value: '90' });
@@ -203,7 +207,7 @@ export async function montar(el) {
         h('div', { class: 'rejilla-form' }, h('div', { class: 'campo' }, h('label', { for: 'pl-d0' }, 'Fecha desde'), d0), h('div', { class: 'campo' }, h('label', { for: 'pl-d1' }, 'Fecha hasta'), d1),
           h('div', { class: 'campo' }, h('label', { for: 'pl-ocu' }, 'Ocupación máxima diaria (%)'), ocu), h('div', { class: 'campo' }, h('label', { for: 'pl-lim' }, 'Máximo de OTs a generar'), lim)), res],
       botones: [{ texto: 'Cerrar' }, { texto: 'Planificar', clase: 'btn-primario', cierra: false, accion: async (m) => {
-        const islas = ISLAS.map(([c]) => c).filter((c) => chk[c].checked);
+        const islas = E.flota.islas.filter((c) => chk[c].checked);
         if (!islas.length) { toast('Seleccione al menos una isla', 'aviso'); return false; }
         try {
           const r = await api.planificar({ isla: islas.join(','), fecha_desde: `${d0.value} 08:00`, fecha_hasta: `${d1.value} 20:00`, max_ocupacion: Number(ocu.value) / 100, limite: Number(lim.value) || undefined });
@@ -331,5 +335,5 @@ export async function montar(el) {
 
   await cargarSedes();
   await cargarGantt();
-  return { activar() { cargadores[pestana]?.(); }, desactivar() {} };
+  return { activar() { ir(pestanaDelHash() || pestana); }, desactivar() {} };
 }

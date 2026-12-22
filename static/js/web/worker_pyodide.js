@@ -157,7 +157,7 @@ function precargar() {
     pyodide.unpackArchive(zip.buffer, 'zip', { extractDir: '/app' });
     pyodide.FS.mkdirTree('/app/data');
 
-    avisarProgreso('Descargando la base de datos de 5.000 vehículos…');
+    avisarProgreso('Descargando la base de datos de la flota…');
     const partes = [];
     for (const p of manifiesto.bd_partes) partes.push(await descargarBuffer(RAIZ + 'datos/' + p));
     let gz;

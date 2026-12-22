@@ -2,8 +2,9 @@
 import * as E from './estado.js';
 import { api, ApiError } from './api.js';
 import { conectarWS } from './ws.js';
-import { $, $$, h, icono, toast, fmtDur, fmtFecha, vaciar } from './util.js';
+import { $, $$, h, icono, toast, fmtDur, fmtFecha, vaciar, ISLAS, NOMBRE_ISLA } from './util.js';
 import { initFicha } from './componentes/ficha.js';
+import { marcar } from './tutorial.js';
 
 const VISTAS = [
   { id: 'panel', titulo: 'Inicio', corto: 'Inicio', icono: 'panel', modulo: './vistas/panel.js' },
@@ -66,7 +67,22 @@ async function navegar() {
   if (activa !== id) return;
   m.el.hidden = false;
   m.vista?.activar?.();
+  if (['panel', 'mapa', 'vehiculos'].includes(id)) marcar(id);
   window.__fleet.vistasMontadas = [...montadas.keys()];
+}
+
+// ---------------------------------------------------------------- islas de la práctica
+// Oculta en toda la interfaz (selectores, botones de zoom y casillas) las islas que no tienen flota.
+function aplicarIslas() {
+  const fuera = ISLAS.map(([c]) => c).filter((c) => !E.flota.islas.includes(c));
+  let hoja = $('#estilo-islas');
+  if (!hoja) { hoja = h('style', { id: 'estilo-islas' }); document.head.append(hoja); }
+  hoja.textContent = fuera.map((c) => `option[value="${c}"], .chip-isla[data-isla="${c}"], label[for="pl-${c}"] { display: none !important; }`).join('\n');
+  for (const s of $$('select')) {
+    if (!fuera.includes(s.value)) continue;
+    const libre = [...s.options].find((o) => !fuera.includes(o.value));
+    if (libre) { s.value = libre.value; s.dispatchEvent(new Event('change')); }
+  }
 }
 
 // ---------------------------------------------------------------- cabecera
@@ -158,6 +174,15 @@ async function iniciar() {
     setTimeout(intento, 120);
   });
   setInterval(tickCrono, 1000); tickCrono();
+  const pintarFlota = () => {
+    const c = $('#cab-flota');
+    c.hidden = !E.flota.n;
+    const islas = E.flota.islas.length === ISLAS.length ? 'las 7' : E.flota.islas.map((i) => NOMBRE_ISLA[i]).join(', ');
+    c.textContent = `Flota: ${E.flota.n.toLocaleString('es-ES', { useGrouping: 'always' })} vehículos · Islas: ${islas}`;
+    c.title = c.textContent;
+  };
+  E.on('islas', aplicarIslas);
+  E.on('trama', (t) => { if (t.tipo === 'completa') pintarFlota(); });
   conectarWS();
   api.estado().then((s) => {
     if (s) { E.sim.fecha = s.fecha_simulacion; E.sim.velocidad = s.velocidad; pintarReloj(); pintarVelocidad(); }

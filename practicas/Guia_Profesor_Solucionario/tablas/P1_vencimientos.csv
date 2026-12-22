@@ -1,61 +1,37 @@
 ﻿matricula;isla;marca;modelo;semaforo;categoria;motivos
-7611-LXK;TF;Opel;Mokka;Ámbar;Preventivo próximo;Preventivo: faltan 17 días
-5763-MRS;TF;Kia;Niro;Ámbar;Preventivo próximo;Preventivo: faltan 1.037 km
-8824-MPN;TF;Hyundai;i20;Ámbar;Pre-ITV;ITV vence en 12 días
-7269-LMB;TF;Peugeot;Rifter;Rojo;Preventivo vencido;"Preventivo: excedido en 1.288 km; vencido hace 57 días"
-6843-NFR;TF;Toyota;Corolla;Ámbar;Pre-ITV;ITV vence en 10 días
-5562-NNH;TF;Opel;Mokka;Ámbar;Pre-ITV;ITV vence en 17 días
-3918-NVJ;TF;Renault;Clio;Rojo;Preventivo vencido;Preventivo: excedido en 30 km
-3505-MXL;TF;Renault;Captur;Ámbar;Pre-ITV;ITV vence en 21 días
-5892-NTF;TF;Volkswagen;Transporter;Rojo;Preventivo vencido;"Preventivo: excedido en 4.281 km; vencido hace 53 días"
-0280-PHF;TF;Toyota;Yaris Cross;Ámbar;Preventivo próximo;Preventivo: faltan 1.033 km
-4478-PVK;TF;Seat;León;Ámbar;Pre-ITV;ITV vence en 23 días
-2999-NGW;TF;Hyundai;i10;Ámbar;Preventivo próximo;Preventivo: faltan 838 km
-2162-NYS;TF;Renault;Mégane;Rojo;Preventivo vencido;Preventivo: excedido en 645 km
-8300-NWS;TF;Peugeot;2008;Ámbar;Preventivo próximo;Preventivo: faltan 206 km
-0901-PHF;TF;Peugeot;2008;Ámbar;Preventivo próximo;Preventivo: faltan 140 km
-3891-LCR;TF;Seat;León;Rojo;Preventivo vencido;Preventivo: vencido hace 4 días
-2067-NSD;TF;Volkswagen;Transporter;Rojo;Preventivo vencido;Preventivo: vencido hace 42 días
-2451-MYY;TF;Peugeot;3008;Ámbar;Pre-ITV;ITV vence en 18 días
-0813-NYJ;TF;Kia;Ceed;Rojo;Preventivo vencido;"Preventivo: excedido en 3.704 km; vencido hace 19 días"
-6857-NRC;TF;Toyota;Corolla;Ámbar;Pre-ITV;ITV vence en 21 días
-1291-MTY;TF;Ford;Kuga;Rojo;Preventivo vencido;Preventivo: vencido hace 3 días
-1752-PZJ;TF;Opel;Mokka;Rojo;Preventivo vencido;Preventivo: vencido hace 53 días
-4514-LJS;TF;Fiat;Tipo;Ámbar;Pre-ITV;ITV vence en 29 días
-9850-KKX;TF;Peugeot;Partner;Ámbar;Preventivo próximo;Preventivo: faltan 27 días
-4759-MBF;TF;Toyota;Corolla;Ámbar;Preventivo próximo;Preventivo: faltan 1.151 km
-6459-NRR;TF;Dacia;Duster;Ámbar;Preventivo próximo;Preventivo: faltan 146 km
-4552-PGZ;TF;Volkswagen;T-Roc;Rojo;Preventivo vencido;Preventivo: excedido en 2.476 km
-7287-MSJ;TF;Hyundai;Tucson;Rojo;Preventivo vencido;"Preventivo: excedido en 4.172 km; vencido hace 261 días"
-2374-NZT;TF;Renault;Kangoo Van;Rojo;Preventivo vencido;"Preventivo: faltan 1.215 km; vencido hace 48 días"
-9150-LSJ;TF;Seat;León;Ámbar;Preventivo próximo;Preventivo: faltan 1.152 km
-7624-MPP;TF;Peugeot;208;Ámbar;Preventivo próximo;Preventivo: faltan 97 km
-4259-LVP;GC;Toyota;Corolla;Rojo;Preventivo vencido;"Preventivo: excedido en 2.372 km; vencido hace 37 días"
-5549-KVC;GC;Opel;Corsa;Rojo;Preventivo vencido;"Preventivo: excedido en 2.862 km; vencido hace 51 días"
-8088-NRM;GC;Volkswagen;Golf;Ámbar;Preventivo próximo;Preventivo: faltan 796 km
-4468-KBL;GC;Toyota;Proace Verso;Ámbar;Pre-ITV;ITV vence en 28 días
-7718-PNS;GC;Dacia;Duster;Ámbar;Preventivo próximo;Preventivo: faltan 1.098 km
-1975-NVS;GC;Renault;Clio;Ámbar;Preventivo próximo;Preventivo: faltan 333 km
-6020-NVT;GC;Renault;Mégane;Ámbar;Preventivo próximo;Preventivo: faltan 1.236 km
-2082-NTG;GC;Volkswagen;Multivan;Rojo;Preventivo vencido;"Preventivo: excedido en 1.391 km; vencido hace 7 días"
-0797-NMJ;GC;Toyota;Corolla;Ámbar;Pre-ITV;ITV vence en 4 días
-8970-MDC;GC;Dacia;Sandero;Ámbar;Pre-ITV;ITV vence en 20 días
-7887-LHK;GC;Hyundai;Tucson;Rojo;Preventivo vencido;Preventivo: excedido en 3.600 km
-5106-PWP;GC;Seat;Ateca;Ámbar;Preventivo próximo;Preventivo: faltan 955 km
-5194-LRB;GC;Citroën;C3;Rojo;Preventivo vencido;Preventivo: vencido hace 52 días
-0525-LBH;GC;Peugeot;308;Ámbar;Pre-ITV;ITV vence en 12 días
-0183-NGT;GC;Hyundai;Kona;Ámbar;Pre-ITV;ITV vence en 5 días
-9444-NJL;GC;Nissan;Juke;Ámbar;Pre-ITV;ITV vence en 26 días
-2200-NVH;GC;Toyota;Yaris;Rojo;Preventivo vencido;"Preventivo: faltan 890 km; vencido hace 21 días"
-4863-LVT;GC;Toyota;Yaris;Ámbar;Preventivo próximo;Preventivo: faltan 1.284 km
-7999-LPB;GC;Renault;Mégane;Rojo;Preventivo vencido;"Preventivo: excedido en 1.882 km; faltan 26 días"
-8788-NFT;GC;Citroën;Berlingo Van;Ámbar;Pre-ITV;ITV vence en 21 días
-5081-LHR;GC;Seat;Arona;Rojo;Preventivo vencido;"Preventivo: excedido en 2.023 km; vencido hace 36 días"
-4422-MFD;GC;Renault;Kangoo Van;Rojo;Preventivo vencido;"Preventivo: faltan 1.164 km; vencido hace 18 días | ITV vence en 3 días"
-6066-NBM;GC;Peugeot;308;Ámbar;Preventivo próximo;Preventivo: faltan 660 km | ITV vence en 9 días
-6243-MJV;GC;Kia;Picanto;Rojo;Preventivo vencido;"Preventivo: excedido en 3.016 km; vencido hace 8 días"
-1527-KBS;GC;Peugeot;208;Ámbar;Preventivo próximo;"Preventivo: faltan 474 km; faltan 0 días"
-7140-RYG;GC;Kia;Sportage;Ámbar;Preventivo próximo;Preventivo: faltan 234 km
-6896-MGZ;GC;Toyota;Corolla;Rojo;Preventivo vencido;"Preventivo: excedido en 889 km; vencido hace 19 días"
-7888-NCF;GC;Nissan;Qashqai;Ámbar;Preventivo próximo;"Preventivo: faltan 234 km; faltan 5 días"
-0806-MPX;GC;Volkswagen;Tiguan;Rojo;Preventivo vencido;"Preventivo: excedido en 2.875 km; vencido hace 43 días"
+7521-MGL;FV;Kia;Picanto;Ámbar;Preventivo próximo;Preventivo: faltan 1.416 km
+4397-MFS;FV;Nissan;Juke;Ámbar;Preventivo próximo;Preventivo: faltan 769 km
+7250-LRZ;FV;Toyota;Yaris;Ámbar;Pre-ITV;ITV vence en 19 días
+4889-MZS;FV;Hyundai;Kona;Ámbar;Preventivo próximo;Preventivo: faltan 1.474 km
+7371-NMR;FV;Renault;Kangoo Van;Ámbar;Pre-ITV;ITV vence en 27 días
+7640-NPJ;FV;Seat;Arona;Rojo;Preventivo vencido;Preventivo: excedido en 170 km
+5775-PJM;FV;Opel;Corsa;Ámbar;Preventivo próximo;Preventivo: faltan 1.431 km
+3706-MSV;FV;Fiat;Panda;Rojo;Preventivo vencido;Preventivo: excedido en 1.301 km
+4920-NFG;FV;Renault;Kangoo Van;Ámbar;Pre-ITV;ITV vence en 2 días
+5653-LCC;FV;Opel;Mokka;Ámbar;Preventivo próximo;Preventivo: faltan 887 km
+3181-NPB;FV;Peugeot;3008;Rojo;Preventivo vencido;Preventivo: vencido hace 52 días
+1645-PCM;FV;Peugeot;2008;Rojo;Preventivo vencido;Preventivo: vencido hace 88 días
+9680-MDN;FV;Toyota;Yaris Cross;Ámbar;Pre-ITV;ITV vence en 17 días
+3443-LBS;FV;Toyota;RAV4;Ámbar;Pre-ITV;ITV vence en 28 días
+4506-NJG;FV;Nissan;Juke;Rojo;Preventivo vencido;"Preventivo: excedido en 2.580 km; vencido hace 24 días"
+1031-LKM;FV;Kia;Sportage;Ámbar;Preventivo próximo;Preventivo: faltan 1.119 km
+6800-LSK;FV;Hyundai;Tucson;Ámbar;Pre-ITV;ITV vence en 4 días
+8831-LGK;FV;Toyota;Aygo X;Ámbar;Preventivo próximo;Preventivo: faltan 174 km
+0831-MKX;FV;Volkswagen;Multivan;Ámbar;Pre-ITV;ITV vence en 18 días
+0188-NBB;FV;Renault;Clio;Ámbar;Preventivo próximo;Preventivo: faltan 471 km
+8847-NMV;FV;Hyundai;Tucson;Rojo;Preventivo vencido;Preventivo: excedido en 1.741 km | ITV vence en 19 días
+0278-NGD;FV;Toyota;Yaris Cross;Ámbar;Pre-ITV;ITV vence en 29 días
+1549-LWT;FV;Toyota;C-HR;Ámbar;Preventivo próximo;Preventivo: faltan 1.215 km
+9197-NZJ;FV;Fiat;Tipo;Ámbar;Preventivo próximo;Preventivo: faltan 694 km
+6681-MWJ;FV;Hyundai;i20;Ámbar;Preventivo próximo;Preventivo: faltan 462 km
+2168-NVX;FV;Citroën;Berlingo;Ámbar;Pre-ITV;ITV vence en 15 días
+5292-NGR;FV;Toyota;Corolla;Rojo;Preventivo vencido;"Preventivo: excedido en 3.308 km; faltan 3 días"
+2790-KDB;FV;Renault;Trafic;Ámbar;Pre-ITV;ITV vence en 11 días
+2129-MZN;FV;Volkswagen;Tiguan;Ámbar;Preventivo próximo;Preventivo: faltan 422 km
+1040-NVZ;FV;Fiat;500;Rojo;Preventivo vencido;Preventivo: excedido en 2.293 km
+9639-LPN;FV;Hyundai;i30;Ámbar;Preventivo próximo;Preventivo: faltan 709 km
+7680-LDT;FV;Nissan;Juke;Rojo;Preventivo vencido;"Preventivo: faltan 756 km; vencido hace 14 días"
+2978-LGY;FV;Peugeot;Partner;Ámbar;Pre-ITV;ITV vence en 25 días
+1234-PKX;FV;Nissan;Qashqai;Rojo;Preventivo vencido;Preventivo: excedido en 2.513 km
+9021-NKH;FV;Volkswagen;Touran;Ámbar;Preventivo próximo;Preventivo: faltan 1.482 km
+8013-MVK;FV;Dacia;Jogger;Ámbar;Preventivo próximo;Preventivo: faltan 95 km

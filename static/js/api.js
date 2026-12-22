@@ -121,6 +121,8 @@ export const api = {
     iniciar: (b) => opcional(() => post('/api/practicas/iniciar', b, { silencioso: true })),
     entregar: (b) => opcional(() => post('/api/practicas/entregar', b || {}, { silencioso: true })),
     finalizar: (b) => opcional(() => post('/api/practicas/finalizar', b || {}, { silencioso: true })),
+    pasos: () => opcional(() => get('/api/practicas/pasos', { sesion_id: sesionId() }, { silencioso: true })),
+    evento: (evento) => opcional(() => post('/api/practicas/evento', { evento }, { silencioso: true })),
   },
 };
 

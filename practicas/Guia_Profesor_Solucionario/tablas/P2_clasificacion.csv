@@ -1,26 +1,26 @@
 ﻿matricula;marca;modelo;isla;clasificacion;prob_fallo_30d;health_score;sistema;prioridad_recomendada;coste_actuar_ahora_eur;coste_si_falla_eur;ahorro_si_falla_eur;causa
-0085-RNK;Toyota;C-HR;GC;Falsa alarma;0,2686;72,2;Electrónica/ADAS;;271,33;514,21;242,88;DTC detectado una sola vez y borrado en el siguiente ciclo de arranque
-0601-NDN;Volkswagen;Polo;TF;Monitorización;0,1107;85,9;Refrigeración;;185,81;356,01;170,2;Desviación térmica moderada de unos +8 ºC sin DTC
-0820-RDW;Hyundai;i20;FV;Monitorización;0,1421;66,1;Eléctrico 12V;;197,92;524,48;326,56;Batería de 12 V a 12,2 V con ligera tendencia a la baja
-0948-NDS;Nissan;Juke;TF;Monitorización;0,1079;85,8;Electrónica/ADAS;;271,33;514,21;242,88;DTC intermitente con solo 3 ocurrencias
-1096-NVZ;Hyundai;i30;LZ;Falsa alarma;0,0933;87,1;Electrónica/ADAS;;271,33;514,21;242,88;"Alerta TPMS por descenso nocturno de temperatura; la presión en frío es normal"
-1280-NTM;Kia;Sportage;GC;Parada preventiva;0,4061;64,8;Refrigeración;Alta;185,81;356,01;170,2;Desviación térmica del refrigerante de más de +11 ºC y DTC P0217 intermitente
-1784-RHH;Seat;Ibiza;TF;Falsa alarma;0,0918;88,0;Electrónica/ADAS;;271,33;514,21;242,88;"Caída puntual de 12 V tras tres semanas parado; recuperada al arrancar"
-1970-RGP;Opel;Mokka;LZ;Parada preventiva;0,2483;47,2;Eléctrico 12V;Alta;197,92;524,48;326,56;Batería de 12 V por debajo de 11,9 V con caída sostenida semana a semana
-3492-RFJ;Hyundai;Kona;TF;Falsa alarma;0,0839;88,3;Electrónica/ADAS;;271,33;514,21;242,88;"Alerta TPMS por descenso nocturno de temperatura; la presión en frío es normal"
-3687-PDP;Fiat;500;GC;Falsa alarma;0,0892;87,3;Electrónica/ADAS;;271,33;514,21;242,88;"Caída puntual de 12 V tras tres semanas parado; recuperada al arrancar"
-3932-RLJ;Kia;Ceed;FV;Parada preventiva;0,229;51,2;Eléctrico 12V;Alta;197,92;524,48;326,56;Batería de 12 V por debajo de 11,9 V con caída sostenida semana a semana
-5060-PXD;Hyundai;i20;GC;Monitorización;0,1257;65,8;Frenos;;201,68;434,27;232,59;Desgaste de frenos del 85 % (en el umbral) sin otras señales
-5386-PVB;Seat;Ateca;FV;Falsa alarma;0,1771;79,1;Electrónica/ADAS;;271,33;514,21;242,88;DTC detectado una sola vez y borrado en el siguiente ciclo de arranque
-5608-NBV;Kia;Picanto;FV;Monitorización;0,1158;85,3;Refrigeración;;185,81;356,01;170,2;Desviación térmica moderada de unos +8 ºC sin DTC
-5666-LFS;Peugeot;3008;TF;Parada preventiva;0,3198;68,9;Refrigeración;Alta;185,81;356,01;170,2;Desviación térmica del refrigerante de más de +11 ºC y DTC P0217 intermitente
-6660-NLJ;Ford;Kuga;GC;Parada preventiva;0,5518;31,1;Electrónica/ADAS;Alta;271,33;514,21;242,88;DTC intermitentes repetidos (6-7 ocurrencias) en la unidad de control y Health Score crítico
+0464-PCY;Peugeot;308;TF;Parada preventiva;0,3192;69,2;Refrigeración;Alta;185,81;356,01;170,2;Desviación térmica del refrigerante de más de +11 ºC y DTC P0217 intermitente
+0948-NDS;Nissan;Juke;TF;Falsa alarma;0,2654;72,2;Electrónica/ADAS;;271,33;514,21;242,88;DTC detectado una sola vez y borrado en el siguiente ciclo de arranque
+0981-PLD;Renault;Clio;TF;Falsa alarma;0,1685;80,2;Electrónica/ADAS;;271,33;514,21;242,88;DTC detectado una sola vez y borrado en el siguiente ciclo de arranque
+1036-NDP;Hyundai;Kona;TF;Parada preventiva;0,2524;46,9;Eléctrico 12V;Alta;197,92;524,48;326,56;Batería de 12 V por debajo de 11,9 V con caída sostenida semana a semana
+1637-MPW;Toyota;Proace Verso;LP;Monitorización;0,1282;67,5;Eléctrico 12V;;197,92;524,48;326,56;Batería de 12 V a 12,2 V con ligera tendencia a la baja
+1876-NMF;Seat;León;TF;Parada preventiva;0,4428;63,2;Refrigeración;Alta;185,81;356,01;170,2;Desviación térmica del refrigerante de más de +11 ºC y DTC P0217 intermitente
+2137-PHN;MG;ZS;TF;Falsa alarma;0,0943;87,4;Electrónica/ADAS;;271,33;514,21;242,88;"Caída puntual de 12 V tras tres semanas parado; recuperada al arrancar"
+2662-PCH;Mercedes-Benz;Vito;EH;Monitorización;0,1201;84,1;Electrónica/ADAS;;271,33;514,21;242,88;DTC intermitente con solo 3 ocurrencias
+2793-PPT;Kia;Niro;TF;Monitorización;0,1133;85,6;Refrigeración;;185,81;356,01;170,2;Desviación térmica moderada de unos +8 ºC sin DTC
+3268-NNM;Renault;Captur;TF;Monitorización;0,1442;65,4;Frenos;;201,68;434,27;232,59;Desgaste de frenos del 85 % (en el umbral) sin otras señales
+3468-RXG;Dacia;Spring;TF;Monitorización;0,0982;72,7;Eléctrico 12V;;197,92;524,48;326,56;Batería de 12 V a 12,2 V con ligera tendencia a la baja
+3871-NDY;Toyota;Proace Verso;LP;Parada preventiva;0,2845;43,3;Frenos;Alta;201,68;434,27;232,59;Frenos con desgaste superior al 92 % en isla montañosa y frenadas fuertes crecientes
+5150-PTV;Seat;Ibiza;LG;Falsa alarma;0,0869;88,5;Electrónica/ADAS;;271,33;514,21;242,88;"Alerta TPMS por descenso nocturno de temperatura; la presión en frío es normal"
+5316-PHL;Renault;Mégane;TF;Monitorización;0,1262;68,7;Eléctrico 12V;;197,92;524,48;326,56;Batería de 12 V a 12,2 V con ligera tendencia a la baja
+6213-MXV;MG;ZS;TF;Monitorización;0,1434;64,0;Frenos;;201,68;434,27;232,59;Desgaste de frenos del 85 % (en el umbral) sin otras señales
+6251-PXJ;Renault;Clio;TF;Falsa alarma;0,1014;86,9;Electrónica/ADAS;;271,33;514,21;242,88;"Caída puntual de 12 V tras tres semanas parado; recuperada al arrancar"
+6765-NDH;Renault;Clio;TF;Parada preventiva;0,2057;53,0;Eléctrico 12V;Alta;197,92;524,48;326,56;Batería de 12 V por debajo de 11,9 V con caída sostenida semana a semana
 6825-NDW;Toyota;Corolla;TF;Parada preventiva;0,2455;44,4;Frenos;Alta;201,68;434,27;232,59;Frenos con desgaste superior al 92 % en isla montañosa y frenadas fuertes crecientes
-7147-PTD;Peugeot;3008;TF;Monitorización;0,1388;66,0;Frenos;;201,68;434,27;232,59;Desgaste de frenos del 85 % (en el umbral) sin otras señales
-7558-RRF;Dacia;Duster;LG;Parada preventiva;0,282;43,5;Frenos;Alta;201,68;434,27;232,59;Frenos con desgaste superior al 92 % en isla montañosa y frenadas fuertes crecientes
-7765-RRG;Opel;Mokka;LP;Monitorización;0,1684;64,2;Frenos;;201,68;434,27;232,59;Desgaste de frenos del 85 % (en el umbral) sin otras señales
-8188-RNK;Dacia;Duster;GC;Monitorización;0,1259;68,8;Eléctrico 12V;;197,92;524,48;326,56;Batería de 12 V a 12,2 V con ligera tendencia a la baja
-8496-KHP;Renault;Kangoo Van;LZ;Parada preventiva;0,39;38,5;Electrónica/ADAS;Alta;271,33;514,21;242,88;DTC intermitentes repetidos (6-7 ocurrencias) en la unidad de control y Health Score crítico
-8763-NTR;Dacia;Sandero;GC;Monitorización;0,113;85,6;Electrónica/ADAS;;271,33;514,21;242,88;DTC intermitente con solo 3 ocurrencias
-8853-RDG;Ford;Transit Connect;LZ;Monitorización;0,1257;69,8;Eléctrico 12V;;197,92;524,48;326,56;Batería de 12 V a 12,2 V con ligera tendencia a la baja
-9908-RMZ;Hyundai;i30;LP;Parada preventiva;0,2957;39,6;Frenos;Alta;201,68;434,27;232,59;Frenos con desgaste superior al 92 % en isla montañosa y frenadas fuertes crecientes
+7231-PSF;Renault;Mégane;TF;Monitorización;0,1111;85,8;Electrónica/ADAS;;271,33;514,21;242,88;DTC intermitente con solo 3 ocurrencias
+8151-PZM;Volkswagen;ID.3;TF;Parada preventiva;0,5376;31,5;Electrónica/ADAS;Alta;271,33;514,21;242,88;DTC intermitentes repetidos (6-7 ocurrencias) en la unidad de control y Health Score crítico
+8230-RXR;Citroën;C3;LG;Monitorización;0,1646;64,5;Frenos;;201,68;434,27;232,59;Desgaste de frenos del 85 % (en el umbral) sin otras señales
+8861-RNF;Ford;Kuga;LG;Parada preventiva;0,3517;40,4;Electrónica/ADAS;Alta;271,33;514,21;242,88;DTC intermitentes repetidos (6-7 ocurrencias) en la unidad de control y Health Score crítico
+8955-NJM;Toyota;RAV4;TF;Falsa alarma;0,0941;87,7;Electrónica/ADAS;;271,33;514,21;242,88;"Alerta TPMS por descenso nocturno de temperatura; la presión en frío es normal"
+9590-MRZ;Kia;Niro;TF;Monitorización;0,109;85,5;Refrigeración;;185,81;356,01;170,2;Desviación térmica moderada de unos +8 ºC sin DTC
+9669-MGN;Opel;Corsa;TF;Parada preventiva;0,2698;41,3;Frenos;Alta;201,68;434,27;232,59;Frenos con desgaste superior al 92 % en isla montañosa y frenadas fuertes crecientes

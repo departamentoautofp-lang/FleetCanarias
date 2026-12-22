@@ -1,5 +1,6 @@
-// Vista 2: Mapa SAE en vivo (Leaflet con renderer Canvas, 5.000 circleMarkers actualizados con las deltas del WebSocket).
+// Vista 2: Mapa SAE en vivo (Leaflet con renderer Canvas, miles de circleMarkers actualizados con las deltas del WebSocket).
 import { api } from '../api.js';
+import { marcar } from '../tutorial.js';
 import * as E from '../estado.js';
 import {
   h, vaciar, $, fmtNum, selector, opciones, toast, enFrame, debounce, ESTADOS, COLOR_ESTADO, ISLAS, NOMBRE_ISLA, MOTORIZACIONES, SEGMENTOS, icono, cabeceraVista,
@@ -36,6 +37,7 @@ export async function montar(el) {
   let seleccion = null, selId = null;
   let rumbo = new Uint8Array(0), lonPrev = null;   // rumbo: 1 = el vehículo se mueve hacia el oeste (miniatura espejada)
   let islasInfo = null;
+  let encuadrando = false, porEncuadrar = true;   // encuadre automático en las islas con flota
   const motorIdx = Object.fromEntries(MOTORIZACIONES.map((m, i) => [m, i]));
   const islaIdx = Object.fromEntries(ISLAS.map(([c], i) => [c, i]));
 
@@ -82,13 +84,17 @@ export async function montar(el) {
     panelFiltros.hidden = !panelFiltros.hidden; btnFiltros.setAttribute('aria-expanded', String(!panelFiltros.hidden));
   } }, icono('filtro'), 'Filtros');
   const btnEv = h('button', { type: 'button', class: 'btn btn-peq', id: 'btn-eventos', 'aria-expanded': 'false', 'aria-controls': 'panel-eventos', onclick: alternarEventos, title: 'Eventos de escenario' }, icono('rayo'), h('span', { class: 'txt-btn' }, 'Eventos de escenario'));
+  // tutorial: cualquier filtro que use el alumno
+  const hayFiltro = () => f.isla || f.estado || f.motor || f.healthMax < 100 || f.alertas || f.texto;
+  const avisarFiltro = () => setTimeout(() => { if (hayFiltro()) marcar('mapa_filtro'); }, 400);
+  for (const caja of [panelFiltros, barraEstados]) for (const tipo of ['click', 'change', 'input']) caja.addEventListener(tipo, avisarFiltro);
   function sincronizarEstado() {
     selEstado.querySelector('select').value = f.estado;
     for (const e of ESTADOS) chipsEstado[e].setAttribute('aria-pressed', String(f.estado === e));
     barraEstados.classList.toggle('con-filtro', !!f.estado);
   }
   const zoomBtns = h('div', { class: 'chips-isla', role: 'group', 'aria-label': 'Zoom a islas' },
-    h('button', { type: 'button', class: 'chip-isla todo', onclick: () => mapa?.fitBounds(BOUNDS_CANARIAS) }, 'Todo Canarias'),
+    h('button', { type: 'button', class: 'chip-isla todo', onclick: () => encuadrar() }, 'Todo Canarias'),
     ISLAS.map(([c, n]) => h('button', { type: 'button', class: 'chip-isla', title: `Zoom a ${n}`, 'aria-label': `Zoom a ${n}`, dataset: { isla: c }, onclick: () => zoomIsla(c) }, n)));
   const ayudaMapa = cabeceraVista('Mapa', 'Cada punto es un vehículo, con el color de su estado. Pulse un estado de la franja de colores para ver solo esos vehículos, pulse una isla para acercarse y haga clic en un punto para abrir su ficha con acciones.');
   const ayudaEl = ayudaMapa.querySelector('.ayuda'); ayudaMapa.querySelector('h1').remove(); ayudaMapa.querySelector('.barra-sep').remove();
@@ -115,6 +121,7 @@ export async function montar(el) {
       onClick: (i) => seleccionar(i, true), onModo: cambiarModoMini,
     }).addTo(mapa);
     mapa.fitBounds(BOUNDS_CANARIAS);
+    porEncuadrar = true;
     window.__fleet.mapa = mapa; window.__fleet.zoomMiniaturas = ZOOM_MINIATURAS;
     window.__fleet.puntoMiniatura = () => {
       const r = contenedor.getBoundingClientRect(); const w = r.width, hh = r.height;
@@ -125,13 +132,14 @@ export async function montar(el) {
       }
       return null;
     };
-    mapa.on('zoomend', () => { const r = radioPorZoom(); for (let i = 0; i < marcadores.length; i++) if (visible[i]) marcadores[i].setRadius(r); restilar(); actualizarEtiquetas(); });
+    mapa.on('zoomend', () => { const r = radioPorZoom(); for (let i = 0; i < marcadores.length; i++) if (visible[i]) marcadores[i].setRadius(r); restilar(); actualizarEtiquetas(); if (!encuadrando && mapa.getZoom() >= 9) marcar('mapa_zoom'); });
     mapa.on('moveend', () => { if (seleccion) seleccion.redraw?.(); actualizarEtiquetas(); });
     cargarGeo();
   }
   // A zoom >= 11 los puntos se sustituyen por miniaturas (capa canvas propia); por debajo siguen los circleMarkers.
   function cambiarModoMini(activa) {
     modoMini = activa;
+    if (activa) marcar('mapa_miniaturas');
     mapa.getPane('puntos').style.display = activa ? 'none' : '';
     panelTipos.hidden = !activa;
     seleccion?.setStyle({ opacity: activa ? 0 : 1 });
@@ -197,6 +205,43 @@ export async function montar(el) {
     }
   }
 
+  const capaSedes = (sedes) => L.layerGroup(sedes.map((s) => {
+    const aero = s.tipo === 'Aeropuerto';
+    const ic = aero ? iconoMarca('marca-aero', SVG.avion, 26) : iconoMarca(`marca-sede${s.es_taller ? ' taller' : ''}`, s.es_taller ? SVG.llave : SVG.edificio, 24);
+    const det = aero ? 'Aeropuerto' : (s.es_taller ? `Taller: ${s.bahias} bahías` : 'Sede sin taller');
+    return L.marker([s.lat, s.lon], { icon: ic, keyboard: false, title: s.nombre }).bindTooltip(`${s.codigo} · ${s.nombre}<br>${det}`);
+  }));
+  // Encuadra el mapa en las islas con flota (todo Canarias cuando están las 7).
+  function encuadrar() {
+    if (!mapa) return;
+    let limites = null;
+    if (E.flota.islas.length < ISLAS.length) {
+      for (const c of E.flota.islas) {
+        const b = boundsIsla[c];
+        if (b) limites = limites ? limites.extend(b) : L.latLngBounds(b.getSouthWest(), b.getNorthEast());
+      }
+      if (!limites) return;          // la cartografía aún no está cargada: cargarGeo vuelve a llamar
+    }
+    porEncuadrar = false;
+    encuadrando = true;
+    // sin llegar al zoom de las miniaturas: acercarse hasta ellas queda en manos del alumno
+    mapa.fitBounds(limites || BOUNDS_CANARIAS, { padding: [24, 24], maxZoom: ZOOM_MINIATURAS - 0.25, animate: false });
+    encuadrando = false;
+  }
+  E.on('islas', async () => {
+    porEncuadrar = true;
+    if (!mapa) return;
+    if (activo) encuadrar();
+    if (!capas.sedes) return;
+    try {
+      islasInfo = await api.geoIslas();
+      const visible = mapa.hasLayer(capas.sedes);
+      if (visible) mapa.removeLayer(capas.sedes);
+      capas.sedes = capaSedes(islasInfo.sedes || []);
+      if (visible) capas.sedes.addTo(mapa);
+    } catch { /* toast de api */ }
+  });
+
   async function cargarGeo() {
     try {
       const [costas, rutas, islas, munis] = await Promise.all([api.geoCostas(), api.geoRutas(), api.geoIslas(), api.geoMunicipios().catch(() => null)]);
@@ -229,12 +274,7 @@ export async function montar(el) {
         pointToLayer: (ft, ll) => L.marker(ll, { icon: iconoMarca('marca-puerto', SVG.ancla, 24), keyboard: false, title: ft.properties.nombre }),
         onEachFeature: (ft, l) => l.bindTooltip(`Puerto: ${ft.properties.nombre || ''}`),
       });
-      capas.sedes = L.layerGroup((islas.sedes || []).map((s) => {
-        const aero = s.tipo === 'Aeropuerto';
-        const ic = aero ? iconoMarca('marca-aero', SVG.avion, 26) : iconoMarca(`marca-sede${s.es_taller ? ' taller' : ''}`, s.es_taller ? SVG.llave : SVG.edificio, 24);
-        const det = aero ? 'Aeropuerto' : (s.es_taller ? `Taller: ${s.bahias} bahías` : 'Sede sin taller');
-        return L.marker([s.lat, s.lon], { icon: ic, keyboard: false, title: s.nombre }).bindTooltip(`${s.codigo} · ${s.nombre}<br>${det}`);
-      }));
+      capas.sedes = capaSedes(islas.sedes || []);
       if (munis) {
         const mf = munis.features || [];
         capas.limites = L.geoJSON({ type: 'FeatureCollection', features: mf.filter((x) => x.properties.tipo === 'limite') }, { renderer: canvas, interactive: false, style: () => ({ color: cssV('--limite'), weight: 1, dashArray: '5 4', opacity: 0.9 }) });
@@ -250,6 +290,7 @@ export async function montar(el) {
       grupoEtq.addTo(mapa);
       restilar(); actualizarEtiquetas(); reordenar();
       window.__fleet.capasMapa = Object.keys(capas);
+      if (porEncuadrar && activo) encuadrar();
     } catch (e) { toast(`No se pudo cargar la cartografía local: ${e.message}`, 'error'); }
   }
   const cssV = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -276,8 +317,10 @@ export async function montar(el) {
     reordenar();
   }
   function zoomIsla(c) {
+    marcar('mapa_zoom');
     const b = boundsIsla[c];
-    if (b) mapa.fitBounds(b, { padding: [24, 24] });
+    const tope = E.sesion()?.practica === 'P0' ? { maxZoom: ZOOM_MINIATURAS - 0.25 } : {};   // en el tutorial las miniaturas son un paso aparte
+    if (b) mapa.fitBounds(b, { padding: [24, 24], ...tope });
     else { const i = islasInfo?.islas.find((x) => x.codigo === c); if (i) mapa.setView([i.lat, i.lon], i.zoom); }
   }
 
@@ -303,11 +346,19 @@ export async function montar(el) {
   }
 
   // ---------------------------------------------------------------- marcadores
-  let construyendo = false;
+  let construyendo = false, generacion = 0, firmaFlota = '';
+  const firmar = () => { const ids = E.flota.ids; let suma = 0; for (let i = 0; i < ids.length; i++) suma += ids[i]; return `${ids.length}:${suma}`; };
+  function reiniciarMarcadores() {
+    generacion++; construyendo = false;
+    grupo?.remove(); grupo = null; marcadores = []; estaticos = null; visible = null; lonPrev = null;
+    if (seleccion) seleccion.remove();
+    selId = null; pendientes.clear();
+  }
   async function construirMarcadores() {
     if (construyendo || marcadores.length || !E.flota.n || !mapa) return;
     construyendo = true;
-    const fl = E.flota, n = fl.n;
+    const fl = E.flota, n = fl.n, gen = generacion;
+    firmaFlota = firmar();
     grupo = L.featureGroup();
     visible = new Uint8Array(n).fill(1); estPintado = new Uint8Array(n);
     const r = radioPorZoom();
@@ -329,6 +380,7 @@ export async function montar(el) {
       }
       window.__fleet.nMarcadores = marcadores.length;
       await new Promise((res) => requestAnimationFrame(res));
+      if (gen !== generacion) return;   // cambió la flota mientras se construían
     }
     window.__fleet.nMarcadores = marcadores.length;
     construyendo = false; sucio = false;
@@ -413,6 +465,7 @@ export async function montar(el) {
   }
   E.on('trama', (t) => {
     if (!mapa) return;
+    if (t.tipo === 'completa' && marcadores.length && firmar() !== firmaFlota) reiniciarMarcadores();
     if (capaMini && marcadores.length) { actualizarRumbo(t.cambios); capaMini.actualizarPosiciones(t.cambios); }
     if (t.tipo === 'completa') {
       if (!marcadores.length) { if (activo) construirMarcadores(); } else { completo = true; sucio = true; if (activo) repintar(); }
@@ -492,6 +545,7 @@ export async function montar(el) {
       if (!mapa) crearMapa();
       requestAnimationFrame(() => {
         mapa.invalidateSize();
+        if (porEncuadrar) encuadrar();
         if (!marcadores.length) construirMarcadores();
         else if (sucio) { sucio = false; aplicarFiltros(); }
       });

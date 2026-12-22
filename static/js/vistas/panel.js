@@ -37,7 +37,9 @@ export async function montar(el) {
   const tit = {}, sub = {};
   const caja = (k, t, s) => h('section', { class: 'tarjeta' }, tit[k] = h('h2', { class: 'tarjeta-titulo' }, t), sub[k] = h('small', { class: 'tarjeta-sub' }, s), h('div', { class: 'graf-caja' }, canv[k]));
 
-  const selIsla = selector('panel-isla', 'Isla', ISLAS, { vacio: 'Toda la flota (7 islas)', onchange: (ev) => { isla = ev.target.value; basePardos = null; cargar(); } });
+  const selIsla = selector('panel-isla', 'Isla', ISLAS, { vacio: 'Toda la flota', onchange: (ev) => { isla = ev.target.value; basePardos = null; cargar(); } });
+  const rotularTodas = () => { const n = E.flota.islas.length; selIsla.querySelector('option').textContent = `Toda la flota (${n} ${n === 1 ? 'isla' : 'islas'})`; };
+  rotularTodas(); E.on('islas', () => { basePardos = null; rotularTodas(); });
   const fechaPeriodo = h('small', { class: 'muted' });
   el.append(
     cabeceraVista('Inicio', AYUDA, selIsla, h('button', { type: 'button', class: 'btn', onclick: () => cargar(true) }, icono('rayo'), 'Actualizar')),
@@ -76,13 +78,14 @@ export async function montar(el) {
     const parados = (est[3] || 0) + (est[4] || 0) + (est[5] || 0);
     if (basePardos === null) basePardos = parados;
     const pctPar = (parados / total) * 100;
+    const escala = (E.flota.n || 5000) / 5000;   // los umbrales de color son proporcionales al tamaño de la flota
     const crit = k.backlog_por_prioridad?.['Crítica/AOG'] || 0, alta = k.backlog_por_prioridad?.Alta || 0;
     vaciar(cont.grandes,
       kpiG('Disponibilidad (30 días)', 'velocidad', fmtPct(disp, 2), `Ahora mismo: ${fmtPct(k.disponibilidad_actual_pct ?? vivo.disp, 2)} · objetivo ≥ 97 %`, disp >= 97 ? 'ok' : disp >= 94 ? 'aviso' : 'error',
         tendencia(prev ? disp - prev.disponibilidad_pct : null, ' pts', true, 2)),
       kpiG('Vehículos parados', 'llave', fmtNum(parados), `${fmtPct(pctPar, 1)} de la flota · ${fmtNum(est[4])} averiados · ${fmtNum(est[5])} esperando recambio · ${fmtNum(est[3])} en taller`, pctPar > 6 ? 'error' : pctPar > 4 ? 'aviso' : 'ok',
         tendencia(parados - basePardos, '', false, 0, 'desde que abrió el panel')),
-      kpiG('OTs pendientes', 'ot', fmtNum(k.backlog_total), `${fmtNum(crit)} críticas/AOG · ${fmtNum(alta)} de prioridad alta`, crit >= 50 ? 'error' : crit >= 20 ? 'aviso' : 'ok',
+      kpiG('OTs pendientes', 'ot', fmtNum(k.backlog_total), `${fmtNum(crit)} críticas/AOG · ${fmtNum(alta)} de prioridad alta`, crit >= 50 * escala ? 'error' : crit >= 20 * escala ? 'aviso' : 'ok',
         tendencia(prev ? k.backlog_total - prev.backlog : null, '', false, 0)),
       kpiG('Coste por km', 'euro', `${fmtNum(k.coste_por_km, 4)} €`, `Coste total del periodo: ${fmtEur(k.coste_total)}`, '',
         tendencia(prev ? k.coste_por_km - prev.coste_por_km : null, ' €', false, 4)));
@@ -91,13 +94,13 @@ export async function montar(el) {
     vaciar(cont.kpi,
       kpi('MTBF', `${fmtNum(k.mtbf_horas, 0)} h`, `${fmtNum(k.fallos_correctivos)} fallos correctivos`),
       kpi('MTTR', `${fmtNum(k.mttr_horas, 1)} h`, 'Tiempo medio de reparación', k.mttr_horas > 72 ? 'aviso' : ''),
-      kpi('Backlog por prioridad', fmtNum(k.backlog_total), 'OTs abiertas', k.backlog_total > 600 ? 'aviso' : '', chips(k.backlog_por_prioridad || {}, COLOR_PRIORIDAD)),
+      kpi('Backlog por prioridad', fmtNum(k.backlog_total), 'OTs abiertas', k.backlog_total > 600 * escala ? 'aviso' : '', chips(k.backlog_por_prioridad || {}, COLOR_PRIORIDAD)),
       kpi('Mix de mantenimiento', `${fmtNum(k.mix_mantenimiento_pct?.Preventivo, 1)} % Prev.`, 'Preventivo / Predictivo / Correctivo', '',
         h('div', { class: 'chips' }, ['Preventivo', 'Predictivo', 'Correctivo'].map((t) => h('span', { class: 'chip' }, `${t.slice(0, 4)}. ${fmtNum(k.mix_mantenimiento_pct?.[t], 1)} %`)))),
       kpi('Cumplimiento de baremo', fmtPct(k.cumplimiento_baremo_pct, 1), `${fmtNum(k.ots_cerradas)} OTs cerradas en el periodo`, k.cumplimiento_baremo_pct >= 90 ? 'ok' : 'aviso'),
       kpi('Roturas de stock', fmtNum(k.roturas_stock), `${fmtNum(k.referencias_bajo_minimo)} referencias bajo mínimo · rotación ${fmtNum(k.rotacion_stock_anual, 1)}/año`, k.roturas_stock > 0 ? 'error' : 'ok'),
       kpi('Inmovilización por falta de recambio', `${fmtNum(inm.vehiculos)} veh.`, `${fmtNum(inm.horas, 0)} h acumuladas`, inm.vehiculos > 0 ? 'aviso' : 'ok'),
-      kpi('Alertas activas', fmtNum(vivo.alertas), `${fmtNum(vivo.alq)} alquilados · ${fmtNum(vivo.ev)} eventos activos`, vivo.alertas > 1200 ? 'error' : 'aviso'));
+      kpi('Alertas activas', fmtNum(vivo.alertas), `${fmtNum(vivo.alq)} alquilados · ${fmtNum(vivo.ev)} eventos activos`, vivo.alertas > 1200 * escala ? 'error' : 'aviso'));
     fechaPeriodo.textContent = `Periodo de los KPIs: ${k.periodo.desde.slice(0, 10)} a ${k.periodo.hasta.slice(0, 10)} · ${isla ? NOMBRE_ISLA[isla] : 'toda la flota'} · ${fmtNum(k.vehiculos)} vehículos`;
   }
 

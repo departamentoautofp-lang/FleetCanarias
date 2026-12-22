@@ -1,5 +1,5 @@
 {
- "version": "a4b7a33ba0cb",
+ "version": "7cb7efdae363",
  "version_bd": "9d5eaae64f8c",
  "pyodide": "0.28.3",
  "paquetes_pyodide": [
@@ -16,16 +16,16 @@
   "fastapi-0.115.14-py3-none-any.whl",
   "starlette-0.46.2-py3-none-any.whl"
  ],
- "app_zip": "backend-796fe74d07d1.zip",
+ "app_zip": "backend-b6e3f6252b78.zip",
  "bd_partes": [
   "fleet_canarias_base.db.gz"
  ],
- "descarga_bytes": 35775636,
+ "descarga_bytes": 35782089,
  "archivos": [
   {
-   "ruta": "app/backend-796fe74d07d1.zip",
-   "bytes": 282846,
-   "sha256": "796fe74d07d11ec784682d4ffbac315afb9ccc2b18b678d8d02ba667665a4544"
+   "ruta": "app/backend-b6e3f6252b78.zip",
+   "bytes": 289299,
+   "sha256": "b6e3f6252b780679106dca00c8f27431f2e59fa9d929f150cc65ffc90b89dcd8"
   },
   {
    "ruta": "datos/fleet_canarias_base.db.gz",
@@ -34,43 +34,43 @@
   },
   {
    "ruta": "index.html",
-   "bytes": 6309,
-   "sha256": "4ba6c71b92c154353fd972711bdc08c56d931b7619da01c86e3f39e678041446"
+   "bytes": 6428,
+   "sha256": "b79cd9bfe7e308540f080d0568369403afde544a600f820aeddb051e6a0e1f92"
   },
   {
    "ruta": "practicas/Cuaderno_Practicas_Alumno/Cuaderno_Practicas_Alumno.html",
-   "bytes": 68884,
-   "sha256": "069eaf9b022073ae36c48aca97f13857698839ee55c9b0e9a35a4a2e863cd108"
+   "bytes": 80154,
+   "sha256": "bcc58f4594ac9c56c9cd5042c0b18330c953fa1a167bcfc43fefaf3ffd64b593"
   },
   {
    "ruta": "practicas/Guia_Profesor_Solucionario/Guia_Profesor_Solucionario.html",
-   "bytes": 88017,
-   "sha256": "84270372d9b112d2f4ed1c1ac7dc5497e484514b6f8c12424303505e7c4d9510"
+   "bytes": 84585,
+   "sha256": "939d7584310cba233e3dc70c3319ffb5bd6e34d59d78f78b8fad246a0ab350dd"
   },
   {
    "ruta": "practicas/Guia_Profesor_Solucionario/tablas/P1_criticos.csv",
-   "bytes": 1455,
-   "sha256": "8ed8d491fdf6f22231b24ec094047524162912eb2499952d42d55ed9d655c737"
+   "bytes": 1454,
+   "sha256": "9900b84e63fea7bc88ea95f59c18911397453f0b712683384baf4355e4b00eb1"
   },
   {
    "ruta": "practicas/Guia_Profesor_Solucionario/tablas/P1_ocupacion_previa.csv",
-   "bytes": 2109,
-   "sha256": "381741c389295790bb66ea8546cec4a088b13d762e1c26394e68d2373bc43e9d"
+   "bytes": 721,
+   "sha256": "14f5de56aab5e0b8ab98db76661d61987e6e3222fcd2e5c9f6ef0c174e5643f4"
   },
   {
    "ruta": "practicas/Guia_Profesor_Solucionario/tablas/P1_planificacion_valida.csv",
-   "bytes": 3978,
-   "sha256": "721e5b0c71d701a23baaba9222b065c72761953cf3730aa93e042b63398c1a84"
+   "bytes": 2422,
+   "sha256": "39e7f6ed4ae05c694194fc7dc5a14d5d5934055a61bf330ea69019ef28e0ec96"
   },
   {
    "ruta": "practicas/Guia_Profesor_Solucionario/tablas/P1_vencimientos.csv",
-   "bytes": 5166,
-   "sha256": "e24ee8ce6fcd1828d004a4afb93761285dafaaa64769f31099718dfef624d59b"
+   "bytes": 2898,
+   "sha256": "818adbb3ccf7bcff13bd0a52f891a51825f250b8d05b7c0f9c2ffc1a1f17410c"
   },
   {
    "ruta": "practicas/Guia_Profesor_Solucionario/tablas/P2_clasificacion.csv",
-   "bytes": 4209,
-   "sha256": "8618301d01fe41086a200886daa1c1811429f214f8d67606a5d9b1b3a3dd824e"
+   "bytes": 4217,
+   "sha256": "e5dba78bcd52d9944897980b559e1bdf1e37bca469db975f1f6725706189d5ec"
   },
   {
    "ruta": "practicas/Guia_Profesor_Solucionario/tablas/P2_tabla_costes.csv",
@@ -94,13 +94,13 @@
   },
   {
    "ruta": "practicas/Matriz_Trazabilidad_RA_CE/Matriz_Trazabilidad_RA_CE.html",
-   "bytes": 25900,
-   "sha256": "05ce2aed57915f91840d493dba14fff2b0215557f87c3ef3ef18d73f0dfa2d38"
+   "bytes": 26598,
+   "sha256": "317f325a26a3e528eb53f1882cdbfe3a0717aadc217374b43d6ed396afb4b9bb"
   },
   {
    "ruta": "practicas/Rubrica_RA_CE_0297/Rubrica_RA_CE_0297.html",
-   "bytes": 36106,
-   "sha256": "a0788e02b7be072a433d2cfdedffe6cbf399eef3b76b320277548e5aa029dbc2"
+   "bytes": 38959,
+   "sha256": "d07f5ced0a9c80dc4acf130f32f981d2e664ba7168b30acf9a2a3c485c1b311c"
   },
   {
    "ruta": "pyodide/annotated_types-0.7.0-py3-none-any.whl",
@@ -189,8 +189,8 @@
   },
   {
    "ruta": "static/css/app.css",
-   "bytes": 58144,
-   "sha256": "519d3b9508f3782df636899a807fc78bcaa6f0aefb1387d6bbbc97ccfdf315a5"
+   "bytes": 59163,
+   "sha256": "ff271417792b900aaef750f5213770d9d3b198482a5ab6d63b0ff0061b5d040a"
   },
   {
    "ruta": "static/css/web.css",
@@ -199,18 +199,18 @@
   },
   {
    "ruta": "static/js/api.js",
-   "bytes": 6998,
-   "sha256": "db5b96d15c21291bebde1356da95c5b6966bf65cbb93aeaa02a338325395df20"
+   "bytes": 7214,
+   "sha256": "a97db4ac3d737b38471ac7ed6682335498bcea11dfaa5352e0be3681890849ae"
   },
   {
    "ruta": "static/js/app.js",
-   "bytes": 8934,
-   "sha256": "a735d3003cb1c0ded9feda2c430fd4870c0c320ef86e8c817680b21e98326dfb"
+   "bytes": 10339,
+   "sha256": "c2cf82956c7d55cb19b716a56a551d4f2d99c99e6ea6dedffe934e8b5b4dda57"
   },
   {
    "ruta": "static/js/componentes/ficha.js",
-   "bytes": 11867,
-   "sha256": "3a545ff2ad2309d12533c52563545dac0994bbea4a5b5e362230cb304dda9c7e"
+   "bytes": 12310,
+   "sha256": "1b7cfc552438e2ddaf5710ec4abb4a7763847db0d126de170c08a89369e23ea6"
   },
   {
    "ruta": "static/js/componentes/otmodal.js",
@@ -219,13 +219,18 @@
   },
   {
    "ruta": "static/js/estado.js",
-   "bytes": 3909,
-   "sha256": "812639e03e601c3fa798b9debfcbf49c0445da5853596d1402981cb874b223d8"
+   "bytes": 4161,
+   "sha256": "76bbb2e3bea07259ea198cc6169e3ee6794f14aca0100e5ad1d92bcc48ed2e5b"
   },
   {
    "ruta": "static/js/miniaturas.js",
    "bytes": 20189,
    "sha256": "56e3e50868124f0c09cb7ad105aeafe16eebb1891ab374eacfcd2eba5e6dd829"
+  },
+  {
+   "ruta": "static/js/tutorial.js",
+   "bytes": 1005,
+   "sha256": "8f70ed5a2a6e74926bc49ae6cc6522e3cae817d85ca5e0652f9f013c0459473c"
   },
   {
    "ruta": "static/js/util.js",
@@ -234,8 +239,8 @@
   },
   {
    "ruta": "static/js/vistas/mapa.js",
-   "bytes": 35164,
-   "sha256": "62f1afe5f1a8406fbde8e5ba9b54ea81f2eeb9e71a57f59ec36a2b5e94074cb7"
+   "bytes": 37990,
+   "sha256": "40f29753312c97d968f9f33e5d04b82137ad8ad6e4fc3841fd564d150de46f5a"
   },
   {
    "ruta": "static/js/vistas/ots.js",
@@ -244,18 +249,18 @@
   },
   {
    "ruta": "static/js/vistas/panel.js",
-   "bytes": 18145,
-   "sha256": "ccfd1277440bab5950216d4f0dd3aeebce4c30f4419148a3eb13a62c58c8702b"
+   "bytes": 18532,
+   "sha256": "dfee4d9de3ab496673d268be9d1acdb1ef6ea82399501b7779ea56fbd416b2b4"
   },
   {
    "ruta": "static/js/vistas/planificacion.js",
-   "bytes": 29056,
-   "sha256": "9fa554bc86b3db9bd2d1f6e1fd9d4d8cf9e6df0716392242455db087df8964ab"
+   "bytes": 29469,
+   "sha256": "8122b12f9dd8a5ac1632606163e18f008b3ce256905af174ebee4b637f89ae90"
   },
   {
    "ruta": "static/js/vistas/practicas.js",
-   "bytes": 23170,
-   "sha256": "eee98608ecff1f8615d1a3b257cd918be27d794168cf73d247298a3d9df6e7b9"
+   "bytes": 25961,
+   "sha256": "e66fdda0c787c2f3778c1e975804d076588d35725cc7340b6431afb16cb9621b"
   },
   {
    "ruta": "static/js/vistas/vehiculos.js",
@@ -274,8 +279,8 @@
   },
   {
    "ruta": "static/js/web/worker_pyodide.js",
-   "bytes": 16274,
-   "sha256": "0525faf791efec1b3abd870b016894b57eb0d815bb83cbeb6536caf69d44069b"
+   "bytes": 16266,
+   "sha256": "622e88aa74dda8caa4a780210d56bf1a38ec05c58ce02af5fd8d6eb8ae3760e7"
   },
   {
    "ruta": "static/js/ws.js",

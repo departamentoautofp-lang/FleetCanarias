@@ -3,8 +3,8 @@ import { api } from '../api.js';
 import * as E from '../estado.js';
 import { h, vaciar, fmtDur, fmtFecha, toast, confirmar, opciones, icono, cabeceraVista, estadoVacio, esqueleto } from '../util.js';
 
-const AYUDA = 'Elija una de las cuatro prácticas con «Empezar», escriba su nombre y grupo y pulse «Iniciar sesión de práctica»: arranca el cronómetro y sus acciones quedan registradas. Cuando termine, use «Entregar» en la barra superior para generar el informe.';
-const PRACTICAS = [['P1', 'P1 · Auditoría SAE y planificación preventiva/ITV'], ['P2', 'P2 · Mantenimiento predictivo y decisión coste-riesgo'],
+const AYUDA = 'Si es su primera vez, empiece por el tutorial P0. Elija el tutorial o una de las cuatro prácticas con «Empezar», escriba su nombre y grupo y pulse «Iniciar sesión de práctica»: arranca el cronómetro y sus acciones quedan registradas. Cuando termine, use «Entregar» en la barra superior para generar el informe.';
+const PRACTICAS = [['P0', 'P0 · Tutorial guiado: primeros pasos'], ['P1', 'P1 · Auditoría SAE y planificación preventiva/ITV'], ['P2', 'P2 · Mantenimiento predictivo y decisión coste-riesgo'],
   ['P3', 'P3 · Logística interinsular de recambios'], ['P4', 'P4 · Reto integrador: crisis operativa']];
 
 function listaDe(d) {
@@ -34,11 +34,12 @@ function rutasDe(obj, prefijo = '') {
 }
 
 export async function montar(el) {
-  const cajaEsc = h('div', { id: 'escenarios', class: 'rejilla-practicas', 'aria-live': 'polite' }, ...Array.from({ length: 4 }, () => h('div', { class: 'esq-card', 'aria-hidden': 'true' }, esqueleto('30%', '2rem'), esqueleto('90%', '1rem'), esqueleto('100%', '4rem'), esqueleto('40%', '2.4rem'))));
+  const cajaEsc = h('div', { id: 'escenarios', class: 'rejilla-practicas', 'aria-live': 'polite' }, ...Array.from({ length: 5 }, () => h('div', { class: 'esq-card', 'aria-hidden': 'true' }, esqueleto('30%', '2rem'), esqueleto('90%', '1rem'), esqueleto('100%', '4rem'), esqueleto('40%', '2.4rem'))));
   const estadoSesion = h('div', { id: 'estado-sesion' });
   const cajaEntrega = h('div', { id: 'caja-entrega', 'aria-live': 'polite' });
   const cajaHoja = h('div', { id: 'hoja-entrega', style: { marginTop: '1rem' } });
   const cajaDatos = h('div', { id: 'datos-variante', style: { marginTop: '1rem' } });
+  const cajaTutorial = h('section', { class: 'tarjeta', id: 'tutorial-pasos', hidden: true, 'aria-label': 'Pasos del tutorial' });
   let escenarios = [];
 
   // ---- formulario de inicio
@@ -46,11 +47,18 @@ export async function montar(el) {
   const apellidos = h('input', { id: 'pr-apellidos', type: 'text', required: true, autocomplete: 'off' });
   const grupo = h('input', { id: 'pr-grupo', type: 'text', required: true, placeholder: 'p. ej. 2.º CFGS Automoción A', autocomplete: 'off' });
   const practica = h('select', { id: 'pr-practica' }); opciones(practica, PRACTICAS);
-  const duracion = h('select', { id: 'pr-duracion' }, [['90', '90 minutos'], ['120', '120 minutos'], ['personalizada', 'Personalizada…']].map(([v, t]) => h('option', { value: v }, t)));
+  const duracion = h('select', { id: 'pr-duracion' }, [['60', '60 minutos (tutorial)'], ['90', '90 minutos'], ['120', '120 minutos'], ['personalizada', 'Personalizada…']].map(([v, t]) => h('option', { value: v }, t)));
   const durCustom = h('input', { id: 'pr-dur-custom', type: 'number', min: '10', max: '600', step: '5', value: '100', hidden: true, 'aria-label': 'Duración en minutos' });
   const def = E.duracionPorDefecto();
   if (def === 90 || def === 120) duracion.value = String(def); else { duracion.value = 'personalizada'; durCustom.value = String(def); durCustom.hidden = false; }
   duracion.addEventListener('change', () => { durCustom.hidden = duracion.value !== 'personalizada'; });
+  // el tutorial propone 60 minutos; al volver a otra práctica se recupera la duración anterior
+  let duracionAntes = duracion.value === '60' ? '120' : duracion.value;
+  const ajustarDuracion = () => {
+    if (practica.value === 'P0') { if (duracion.value !== '60') { duracionAntes = duracion.value; duracion.value = '60'; } }
+    else if (duracion.value === '60') duracion.value = duracionAntes;
+    durCustom.hidden = duracion.value !== 'personalizada';
+  };
   const minutos = () => (duracion.value === 'personalizada' ? Math.max(10, Number(durCustom.value) || 120) : Number(duracion.value));
   const btnIniciar = h('button', { type: 'submit', class: 'btn btn-primario', id: 'btn-iniciar-practica' }, 'Iniciar sesión de práctica');
   const form = h('form', { id: 'form-practica' },
@@ -72,7 +80,7 @@ export async function montar(el) {
       const r = await api.practicas.iniciar({ alumno, nombre: nombre.value.trim(), apellidos: apellidos.value.trim(), grupo: grupo.value.trim(), practica: practica.value, duracion_min: minutos(), usuario });
       let id = null;
       if (r.disponible) { const d = r.datos || {}; id = d.sesion_id ?? d.id ?? d.sesion?.id ?? null; }
-      E.fijarDuracionPorDefecto(minutos());
+      if (practica.value !== 'P0') E.fijarDuracionPorDefecto(minutos());
       hojaDe = null;
       E.fijarSesion({ id, alumno, grupo: grupo.value.trim(), practica: practica.value, inicio: Date.now(), duracion_min: minutos(), local: !r.disponible, variante: r.disponible ? (r.datos || {}).codigo_variante || null : null });
       toast(r.disponible ? 'Sesión de práctica iniciada. Sus acciones quedan registradas.' : 'Sesión iniciada solo en este equipo (el servidor aún no registra prácticas).', r.disponible ? 'ok' : 'aviso');
@@ -83,6 +91,7 @@ export async function montar(el) {
   // ---- sesión activa
   function pintarSesion() {
     const s = E.sesion();
+    cargarPasos();
     btnIniciar.disabled = !!s;
     if (!s) { vaciar(estadoSesion, h('p', { class: 'muted' }, 'No hay ninguna sesión de práctica activa. Complete el formulario para comenzar.')); return; }
     const resto = (s.inicio + s.duracion_min * 60000 - Date.now()) / 1000;
@@ -100,6 +109,29 @@ export async function montar(el) {
         h('button', { type: 'button', class: 'btn', id: 'btn-finalizar', onclick: finalizar }, 'Finalizar sesión'),
         h('button', { type: 'button', class: 'btn btn-peq', onclick: ajustarTiempo }, 'Ajustar duración')));
     cargarHoja();
+  }
+  // Lista de comprobación del tutorial P0: cada paso con su estado y un botón para ir a su pantalla.
+  let pidiendoPasos = false;
+  async function cargarPasos() {
+    const s = E.sesion();
+    if (!s || !s.id || s.practica !== 'P0') { cajaTutorial.hidden = true; vaciar(cajaTutorial); return; }
+    if (pidiendoPasos) return;
+    pidiendoPasos = true;
+    try {
+      const r = await api.practicas.pasos();
+      if (!r.disponible || !r.datos) return;
+      const { pasos, hechos, total } = r.datos;
+      const actual = pasos.findIndex((p) => !p.hecho);
+      cajaTutorial.hidden = false;
+      vaciar(cajaTutorial,
+        h('h2', { class: 'tarjeta-titulo' }, 'Tutorial guiado'),
+        h('p', { class: 'muted', id: 'tutorial-progreso', role: 'status' }, hechos === total ? `¡Tutorial completado! ${total} de ${total} pasos.` : `${hechos} de ${total} pasos hechos. Cada paso se marca solo al hacerlo.`),
+        h('progress', { max: total, value: hechos, 'aria-label': 'Pasos completados' }),
+        h('ol', { class: 'tutorial-lista' }, pasos.map((p, i) => h('li', { class: `tutorial-paso${p.hecho ? ' hecho' : ''}${i === actual ? ' actual' : ''}`, dataset: { paso: p.clave } },
+          h('div', { class: 'tp-cab' }, h('strong', {}, `${i + 1}. ${p.titulo}`), h('span', { class: `chip ${p.hecho ? 'sem-Verde' : ''}` }, p.hecho ? 'Hecho' : 'Pendiente')),
+          h('p', {}, p.instruccion), h('p', { class: 'muted' }, h('strong', {}, 'Qué debe ver: '), p.veras),
+          p.vista && p.vista !== 'practicas' ? h('button', { type: 'button', class: 'btn btn-peq', onclick: () => { location.hash = `#/${p.vista}`; } }, 'Ir a esta pantalla') : null))));
+    } catch { /* silencioso */ } finally { pidiendoPasos = false; }
   }
   // Hoja de entrega: formulario de respuestas generado a partir de los entregables del escenario.
   let hojaDe = null;
@@ -124,7 +156,7 @@ export async function montar(el) {
             : h('textarea', { id, rows: x.tipo === 'texto' ? 5 : 8, 'data-clave': x.clave, placeholder: x.tipo === 'clasificacion' ? `Una línea por vehículo: 1234-BCD: ${(x.opciones || [])[0] || ''}` : '' }, String(txt));
           const estado = h('span', { class: 'muted', id: `${id}-estado` }, ini ? 'Guardado' : '');
           const guardar = async () => {
-            try { const g = await api.practicas.respuesta(x.clave, campo.value); estado.textContent = g.disponible ? 'Guardado' : 'No guardado'; } catch { estado.textContent = 'Error al guardar'; }
+            try { const g = await api.practicas.respuesta(x.clave, campo.value); estado.textContent = g.disponible ? 'Guardado' : 'No guardado'; cargarPasos(); } catch { estado.textContent = 'Error al guardar'; }
           };
           campo.addEventListener('change', guardar);
           return h('div', { class: 'campo', style: { marginBottom: '0.6rem' } }, h('label', { for: id }, x.etiqueta), h('small', { class: 'muted' }, x.descripcion || ''), campo, estado);
@@ -152,6 +184,7 @@ export async function montar(el) {
     try {
       const r = await api.practicas.entregar({ sesion_id: E.sesionId() });
       if (!r.disponible) { toast('El servidor aún no dispone de la exportación de entregas (se añadirá con el pack docente).', 'aviso', 8000); return; }
+      cargarPasos();
       toast(`Informe de entrega generado (autoevaluación ${r.datos.puntuacion_automatica} / ${r.datos.puntuacion_maxima})`, 'ok');
       const rutas = rutasDe(r.datos).filter(([k]) => k !== 'nombre_base' && k !== 'sha256');
       if (window.FLEET_WEB) { // versión web: los archivos ya se han descargado en el navegador
@@ -214,6 +247,7 @@ export async function montar(el) {
   el.append(
     cabeceraVista('Prácticas', AYUDA),
     cajaEsc,
+    cajaTutorial,
     h('div', { class: 'dos-col' },
       tarjetaForm,
       h('section', { class: 'tarjeta' }, h('h2', { class: 'tarjeta-titulo' }, 'Sesión activa y cronómetro'), estadoSesion, cajaDatos, cajaHoja, cajaEntrega)),
@@ -227,10 +261,10 @@ export async function montar(el) {
       a.classList.toggle('en-curso', !!s && a.dataset.practica === s.practica);
     });
   }
-  practica.addEventListener('change', marcarElegida);
+  practica.addEventListener('change', () => { marcarElegida(); ajustarDuracion(); });
   function empezar(cod) {
     if (E.sesion()) { toast('Ya hay una práctica en curso. Finalícela antes de empezar otra.', 'aviso'); return; }
-    practica.value = cod; marcarElegida();
+    practica.value = cod; marcarElegida(); ajustarDuracion();
     if (nombre.value.trim() && apellidos.value.trim() && grupo.value.trim()) { form.requestSubmit(); return; }
     tarjetaForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
     (nombre.value.trim() ? (apellidos.value.trim() ? grupo : apellidos) : nombre).focus({ preventScroll: true });
@@ -252,7 +286,8 @@ export async function montar(el) {
           h('h3', {}, e.titulo || e.nombre || cod),
           h('div', { class: 'e-datos' },
             e.duracion_min ? h('span', { class: 'chip chip-etq' }, icono('reloj'), `${e.duracion_min} min`) : null,
-            e.peso_nota ? h('span', { class: 'chip chip-etq' }, icono('entregar'), `${e.peso_nota} % de la nota`) : null),
+            e.peso_nota ? h('span', { class: 'chip chip-etq' }, icono('entregar'), `${e.peso_nota} % de la nota`)
+              : h('span', { class: 'chip chip-etq' }, icono('entregar'), 'Formativa, sin nota')),
           objetivo ? h('p', { class: 'e-obj' }, h('strong', {}, 'Objetivo: '), objetivo) : null,
           valida ? h('button', { type: 'button', class: 'btn btn-taller btn-grande', id: `emp-${cod}`, onclick: () => empezar(cod) }, icono('jugar'), 'Empezar') : null);
       }));
@@ -270,9 +305,11 @@ export async function montar(el) {
     } catch { /* silencioso */ }
   }
   E.on('sesion', () => { pintarSesion(); marcarElegida(); });
+  E.on('tutorial', () => cargarPasos());
   setInterval(() => { if (!el.hidden && E.sesion()) { const c = el.querySelector('#crono-grande'); if (c) { const s = E.sesion(); const resto = (s.inicio + s.duracion_min * 60000 - Date.now()) / 1000; c.textContent = resto >= 0 ? fmtDur(resto) : `-${fmtDur(-resto)}`; c.classList.toggle('fin', resto <= 0); } } }, 1000);
   pintarSesion();
   await Promise.all([cargarEscenarios(), sincronizar()]);
   pintarSesion();
-  return { activar() { cargarEscenarios(); } };
+  ajustarDuracion();
+  return { activar() { cargarEscenarios(); cargarPasos(); } };
 }
